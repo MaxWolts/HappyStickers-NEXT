@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import { usePathname } from 'next/navigation'
 import menuImage from '@images/menu.png'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
@@ -31,6 +32,7 @@ const MENU_LINKS: MenuLink[] = [
 ]
 
 const CART_HREF = '/carrito'
+const CATALOG_HREF = '/#catalogo'
 
 const describeCart = (cartCount: number) =>
   cartCount === 1 ? 'Carrito, 1 sticker' : `Carrito, ${cartCount} stickers`
@@ -254,34 +256,41 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
             {MENU_LINKS.map((menuLink) => {
               const isCartLink = menuLink.href === CART_HREF
               const showBadge = isCartLink ? cartCount > 0 : false
+              const isCatalogLink = menuLink.href === CATALOG_HREF
 
               return (
                 <li key={menuLink.href} className={styles.item} data-menu-item>
-                  <Link
-                    href={menuLink.href}
-                    className={styles.link}
-                    onClick={onClose}
-                    aria-current={
-                      pathname === menuLink.href ? 'page' : undefined
-                    }
-                    aria-label={
-                      isCartLink ? describeCart(cartCount) : undefined
-                    }
-                  >
-                    {menuLink.label}
-                    {showBadge ? (
-                      <span
-                        className={
-                          cartCount >= 10
-                            ? `${styles.badge} ${styles.badgeWide}`
-                            : styles.badge
-                        }
-                        aria-hidden="true"
-                      >
-                        {cartCount > 99 ? '99+' : cartCount}
-                      </span>
-                    ) : null}
-                  </Link>
+                  {isCatalogLink ? (
+                    <CatalogLink className={styles.link} onNavigate={onClose}>
+                      {menuLink.label}
+                    </CatalogLink>
+                  ) : (
+                    <Link
+                      href={menuLink.href}
+                      className={styles.link}
+                      onClick={onClose}
+                      aria-current={
+                        pathname === menuLink.href ? 'page' : undefined
+                      }
+                      aria-label={
+                        isCartLink ? describeCart(cartCount) : undefined
+                      }
+                    >
+                      {menuLink.label}
+                      {showBadge ? (
+                        <span
+                          className={
+                            cartCount >= 10
+                              ? `${styles.badge} ${styles.badgeWide}`
+                              : styles.badge
+                          }
+                          aria-hidden="true"
+                        >
+                          {cartCount > 99 ? '99+' : cartCount}
+                        </span>
+                      ) : null}
+                    </Link>
+                  )}
                 </li>
               )
             })}

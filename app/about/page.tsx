@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import Layout from '@components/Layout/Layout'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import DiagonalEntrance from '@components/motion/DiagonalEntrance'
@@ -48,9 +48,9 @@ const AboutPage = () => {
                 de pasar por un estricto proceso de calidad.
               </p>
               <div data-entrance-fade>
-                <Link href="/#catalogo" className={skewButtonStyles.button}>
+                <CatalogLink className={skewButtonStyles.button}>
                   <span className={skewButtonStyles.label}>Ver catálogo</span>
-                </Link>
+                </CatalogLink>
               </div>
             </div>
 

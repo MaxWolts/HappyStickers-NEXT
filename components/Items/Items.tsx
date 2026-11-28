@@ -57,7 +57,7 @@ function Items({ items }: ItemListProps) {
       aria-labelledby="catalogo-title"
     >
       <div className={styles.heading}>
-        <h2 id="catalogo-title" className={styles.title}>
+        <h2 id="catalogo-title" className={styles.title} tabIndex={-1}>
           Catálogo
         </h2>
         <p className={styles.resultCount} aria-live="polite">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import Layout from '@components/Layout/Layout'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import DiagonalEntrance from '@components/motion/DiagonalEntrance'
@@ -51,9 +52,9 @@ const NotFoundPage = async () => {
               <Link href="/" className={skewButtonStyles.button}>
                 <span className={skewButtonStyles.label}>Volver al inicio</span>
               </Link>
-              <Link href="/#catalogo" className={styles.catalogLink}>
+              <CatalogLink className={styles.catalogLink}>
                 Ver catálogo
-              </Link>
+              </CatalogLink>
             </div>
           </div>
 

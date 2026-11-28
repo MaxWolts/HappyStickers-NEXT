@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import DiagonalEntrance from '@components/motion/DiagonalEntrance'
 import Tilt from '@components/motion/Tilt'
@@ -38,10 +38,10 @@ function ItemSummary({ item }: ItemSummaryProps) {
           <div className={styles.slash} />
         </div>
 
-        <Link href="/#catalogo" className={styles.backLink} data-entrance-fade>
+        <CatalogLink className={styles.backLink} data-entrance-fade>
           <BackIcon />
           Volver al catálogo
-        </Link>
+        </CatalogLink>
 
         <div className={styles.media}>
           <div className={styles.imageDrop} data-entrance-drop>

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import skewButtonStyles from '@components/SkewButton/styles.module.css'
 import { formatPrice } from '@lib/formatPrice'
 import styles from './styles.module.css'
@@ -24,12 +24,11 @@ const CartSummaryBar = ({ subTotal, count }: CartSummaryBarProps) => {
           </div>
           <p className={styles.shipping}>Envío: se calcula al pagar</p>
         </div>
-        <Link
-          href="/#catalogo"
+        <CatalogLink
           className={`${skewButtonStyles.button} ${styles.barAction}`}
         >
           <span className={skewButtonStyles.label}>Seguir comprando</span>
-        </Link>
+        </CatalogLink>
       </div>
     </div>
   )

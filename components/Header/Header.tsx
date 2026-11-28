@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import Menu, { MENU_ID } from '@components/Menu/Menu'
 import { useCart } from '@store/Cart'
@@ -41,7 +42,7 @@ const Header = () => {
   const handleMenuClose = () => {
     setOpenMenu(false)
     document.body.classList.remove('body-scroll-lock')
-    menuButtonRef.current?.focus()
+    menuButtonRef.current?.focus({ preventScroll: true })
   }
 
   return (
@@ -50,9 +51,7 @@ const Header = () => {
         <CutoutLetters text="HappyStickers" className={styles.logoLetters} />
       </Link>
       <nav className={styles.nav} aria-label="Principal">
-        <Link href="/#catalogo" className={styles.navLink}>
-          Catálogo
-        </Link>
+        <CatalogLink className={styles.navLink}>Catálogo</CatalogLink>
         <Link href="/about" className={styles.navLink}>
           Nosotros
         </Link>
@@ -75,7 +74,7 @@ const Header = () => {
               aria-hidden="true"
               data-cart-badge
             >
-              {cartCount > 99 ? "99+" : cartCount}
+              {cartCount > 99 ? '99+' : cartCount}
             </span>
           ) : null}
         </Link>

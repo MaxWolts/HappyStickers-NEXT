@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import skewButtonStyles from '@components/SkewButton/styles.module.css'
 import styles from './styles.module.css'
 
@@ -25,9 +25,9 @@ const CartEmpty = () => (
           Deberá agregar algunos artículos al carrito antes de poder pagar.
         </p>
       </div>
-      <Link href="/#catalogo" className={skewButtonStyles.button}>
+      <CatalogLink className={skewButtonStyles.button}>
         <span className={skewButtonStyles.label}>Ver catálogo</span>
-      </Link>
+      </CatalogLink>
     </div>
   </div>
 )

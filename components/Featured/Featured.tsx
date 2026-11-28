@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import Item from '@components/Item/Item'
 import skewButtonStyles from '@components/SkewButton/styles.module.css'
 import styles from './styles.module.css'
@@ -25,12 +25,9 @@ const Featured = ({ items }: FeaturedProps) => {
         <p className={styles.lead}>
           Los primeros del catálogo, listos para pegar.
         </p>
-        <Link
-          href="#catalogo"
-          className={`${skewButtonStyles.button} ${styles.action}`}
-        >
+        <CatalogLink className={`${skewButtonStyles.button} ${styles.action}`}>
           <span className={skewButtonStyles.label}>Ver catálogo</span>
-        </Link>
+        </CatalogLink>
       </div>
       <ul className={styles.stack}>
         {items.map((item) => (

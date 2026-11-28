@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import CatalogLink from '@components/CatalogLink/CatalogLink'
 import { AiOutlineTwitter, AiFillGithub, AiFillLinkedin } from 'react-icons/ai'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import MemeButton from '@components/Footer/MemeButton'
@@ -33,9 +34,7 @@ const Footer = () => {
             <h2 className={styles.visuallyHidden}>Tienda</h2>
             <ul className={styles.navList}>
               <li className={styles.navItem}>
-                <Link href="/#catalogo" className={styles.navLink}>
-                  Catálogo
-                </Link>
+                <CatalogLink className={styles.navLink}>Catálogo</CatalogLink>
               </li>
               <li className={styles.navItem}>
                 <Link href="/about" className={styles.navLink}>
