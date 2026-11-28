@@ -33,7 +33,11 @@ type RootLayoutProps = {
 
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
-    <html lang="es" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="es"
+      data-scroll-behavior="smooth"
+      className={`${headingFont.variable} ${bodyFont.variable}`}
+    >
       <body>
         <Providers>{children}</Providers>
       </body>
