@@ -6,31 +6,6 @@
   overflow-x: clip;
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 18rem;
-  pointer-events: none;
-}
-
-.panel {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
-  clip-path: polygon(0% 0%, 100% 0%, 70% 100%, 0% 100%);
-}
-
-.halftone {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 60%;
-  height: 50%;
-  background-image: radial-gradient(var(--color-bg) 1.6px, transparent 1.9px);
-  background-size: 11px 11px;
-  clip-path: polygon(0% 30%, 100% 0%, 100% 40%, 0% 100%);
-}
-
 .content {
   position: relative;
   display: grid;
@@ -69,7 +44,7 @@
   color: var(--color-bg);
   background-color: var(--color-text);
   border-radius: var(--radius-lg);
-  box-shadow: 0.6rem 0.6rem 0 #000;
+  box-shadow: var(--shadow-hard-md);
 }
 
 .sheet::before {
@@ -193,58 +168,6 @@
   overflow-wrap: anywhere;
 }
 
-.chips {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.4rem;
-  height: 4.4rem;
-  color: var(--color-bg);
-  background-color: var(--color-on-accent);
-  border: 2px solid var(--color-bg);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
-}
-
-.chip:hover {
-  color: var(--color-on-accent);
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.chip[aria-disabled='true'] {
-  color: var(--color-border);
-  background-color: var(--color-on-accent);
-  border-color: var(--color-border);
-  cursor: default;
-}
-
-.quantity {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 4.8rem;
-  height: 3.6rem;
-  padding: 0 var(--space-2);
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
-  font-weight: 700;
-  color: var(--color-on-accent);
-  background-color: var(--color-bg);
-  border-radius: var(--radius-pill);
-  transform: rotate(-4deg);
-}
-
 .linePrice {
   font-size: var(--text-sm);
   font-weight: 600;
@@ -256,17 +179,8 @@
   height: 2rem;
 }
 
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .bar {
-  z-index: 5;
+  z-index: var(--depth-sticky);
   position: sticky;
   bottom: 0;
   margin-top: auto;
@@ -407,24 +321,10 @@
 }
 
 @media (min-width: 720px) {
-  .backdrop {
-    height: 30rem;
-  }
-
-  .panel {
-    clip-path: polygon(0% 0%, 62% 0%, 48% 100%, 0% 100%);
-  }
-
-  .halftone {
-    width: 26rem;
-    height: 11rem;
-    clip-path: polygon(0% 0%, 100% 40%, 100% 100%, 0% 100%);
-  }
-
   .sheet {
     padding: var(--space-7) var(--space-6) var(--space-6);
     border-radius: 2.2rem;
-    box-shadow: 1rem 1rem 0 #000;
+    box-shadow: 1rem 1rem 0 var(--color-ink);
   }
 
   .sheet::before {
@@ -485,8 +385,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .remove,
-  .chip {
+  .remove {
     transition: none;
   }
 }

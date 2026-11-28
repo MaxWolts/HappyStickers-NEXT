@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP, motionAllowedQuery } from '@lib/gsap'
+import '@lib/gsapScrollTrigger'
 
 type RevealProps = {
   children: React.ReactNode

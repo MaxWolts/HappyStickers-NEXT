@@ -3,7 +3,7 @@
 }
 
 .toggle {
-  z-index: 1;
+  z-index: var(--depth-raised);
   position: absolute;
   inset-inline-end: var(--space-gutter);
   inset-block-end: 0;
@@ -17,17 +17,17 @@
   background: none;
   border: none;
   cursor: pointer;
-  filter: drop-shadow(0.3rem 0.3rem 0 #000);
+  filter: drop-shadow(var(--shadow-hard-xs));
   transition: transform 0.15s;
 }
 
 .toggle::before {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: var(--depth-below);
   inset: 0;
   background-color: var(--color-text);
-  clip-path: polygon(0% 12%, 94% 0%, 100% 86%, 6% 100%);
+  clip-path: var(--clip-jagged-chip);
   transition:
     transform 0.25s ease-out,
     background-color 0.2s;

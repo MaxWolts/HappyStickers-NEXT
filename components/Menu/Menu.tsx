@@ -4,18 +4,20 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
-import CatalogLink from '@components/CatalogLink/CatalogLink'
+import Backdrop from '@components/Backdrop/Backdrop'
+import CartBadge from '@components/CartBadge/CartBadge'
+import CatalogLink, { CATALOG_HREF } from '@components/CatalogLink/CatalogLink'
 import { usePathname } from 'next/navigation'
 import menuImage from '@images/menu.png'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import { gsap, useGSAP, motionAllowedQuery } from '@lib/gsap'
+import { dropCutoutLetters } from '@components/motion/dropCutoutLetters'
+import { HIDDEN_SWEEP, VISIBLE_SWEEP } from '@components/motion/sweep'
+import { describeCart } from '@lib/describeCart'
 import { useCart } from '@store/Cart'
 import styles from './styles.module.css'
 
 export const MENU_ID = 'menu-principal'
-
-const HIDDEN_SWEEP = 'polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)'
-const VISIBLE_SWEEP = 'polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)'
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])'
 
@@ -26,16 +28,12 @@ type MenuLink = {
 
 const MENU_LINKS: MenuLink[] = [
   { href: '/', label: 'Inicio' },
-  { href: '/#catalogo', label: 'Catálogo' },
+  { href: CATALOG_HREF, label: 'Catálogo' },
   { href: '/carrito', label: 'Carrito' },
   { href: '/about', label: 'Nosotros' },
 ]
 
 const CART_HREF = '/carrito'
-const CATALOG_HREF = '/#catalogo'
-
-const describeCart = (cartCount: number) =>
-  cartCount === 1 ? 'Carrito, 1 sticker' : `Carrito, ${cartCount} stickers`
 
 const subscribeToNothing = () => () => {}
 const isClientSnapshot = () => true
@@ -122,18 +120,17 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
             { opacity: 0, x: 160, skewX: -20, duration: 0.5, stagger: 0.06 },
             0.15,
           )
-          .from(
-            '[data-cutout-letter]',
-            {
-              opacity: 0,
-              yPercent: -80,
-              rotation: -30,
-              duration: 0.4,
-              ease: 'back.out(1.6)',
-              stagger: 0.04,
-            },
-            0.2,
-          )
+
+        dropCutoutLetters(openTimeline, {
+          from: {
+            opacity: 0,
+            yPercent: -80,
+            rotation: -30,
+            duration: 0.4,
+            stagger: 0.04,
+          },
+          position: 0.2,
+        })
           .from(
             '[data-menu-pop]',
             {
@@ -194,6 +191,16 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
     }
   }, [open])
 
+  useEffect(() => {
+    if (!open) return
+
+    document.body.classList.add('body-scroll-lock')
+
+    return () => {
+      document.body.classList.remove('body-scroll-lock')
+    }
+  }, [open])
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
       event.preventDefault()
@@ -221,15 +228,9 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
       onKeyDown={handleKeyDown}
     >
       <div className={styles.scrim} data-menu-scrim />
-      <div className={styles.sweep} data-menu-sweep aria-hidden="true">
-        <div className={styles.redPanel} />
-      </div>
-      <div className={styles.sweep} data-menu-sweep aria-hidden="true">
-        <div className={styles.slash} />
-      </div>
-      <div className={styles.sweep} data-menu-sweep aria-hidden="true">
-        <div className={styles.halftone} />
-      </div>
+      <Backdrop variant="menu" layers={['panel']} sweep="menu" />
+      <Backdrop variant="menu" layers={['slash']} sweep="menu" />
+      <Backdrop variant="menu" layers={['halftone']} sweep="menu" />
       <div className={styles.imageStage} aria-hidden="true">
         <div className={styles.imageFrame} data-menu-image>
           <Image src={menuImage} alt="" className={styles.image} />
@@ -251,11 +252,10 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
           </button>
         </div>
 
-        <nav className={styles.nav} aria-label="Menú">
+        <nav className={styles.nav} aria-label="Navegación">
           <ul className={styles.list}>
             {MENU_LINKS.map((menuLink) => {
               const isCartLink = menuLink.href === CART_HREF
-              const showBadge = isCartLink ? cartCount > 0 : false
               const isCatalogLink = menuLink.href === CATALOG_HREF
 
               return (
@@ -277,17 +277,8 @@ const MenuOverlay = ({ open, onClose }: MenuProps) => {
                       }
                     >
                       {menuLink.label}
-                      {showBadge ? (
-                        <span
-                          className={
-                            cartCount >= 10
-                              ? `${styles.badge} ${styles.badgeWide}`
-                              : styles.badge
-                          }
-                          aria-hidden="true"
-                        >
-                          {cartCount > 99 ? '99+' : cartCount}
-                        </span>
+                      {isCartLink ? (
+                        <CartBadge count={cartCount} variant="menu" />
                       ) : null}
                     </Link>
                   )}

@@ -11,35 +11,6 @@
   padding: var(--space-3) var(--content-gutter) var(--space-8);
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 40rem;
-  pointer-events: none;
-}
-
-.panel {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
-  clip-path: polygon(0% 0%, 100% 0%, 100% 78%, 0% 100%);
-}
-
-.halftone {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 60%;
-  height: 40%;
-  background-image: radial-gradient(var(--color-bg) 1.6px, transparent 1.9px);
-  background-size: 11px 11px;
-  clip-path: polygon(0% 30%, 100% 0%, 100% 40%, 0% 100%);
-}
-
-.slash {
-  display: none;
-}
-
 .backLink {
   position: relative;
   justify-self: start;
@@ -85,7 +56,7 @@
   aspect-ratio: 8 / 9;
   background-color: var(--color-surface);
   border: 0.8rem solid var(--color-text);
-  box-shadow: 0.6rem 0.6rem 0 #000;
+  box-shadow: var(--shadow-hard-md);
 }
 
 .image {
@@ -121,7 +92,7 @@
   line-height: 1;
   color: var(--color-accent);
   background-color: var(--color-text);
-  clip-path: polygon(0% 18%, 12% 0%, 90% 6%, 100% 40%, 94% 100%, 8% 88%);
+  clip-path: var(--clip-jagged-tag);
   transform: rotate(4deg);
 }
 
@@ -132,7 +103,7 @@
 }
 
 .purchase {
-  z-index: 5;
+  z-index: var(--depth-sticky);
   position: sticky;
   bottom: var(--space-3);
   display: flex;
@@ -142,75 +113,7 @@
   padding: var(--space-2);
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  box-shadow: 0.6rem 0.6rem 0 #000;
-}
-
-.stepper {
-  display: flex;
-  align-items: center;
-}
-
-.step {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 4.4rem;
-  min-height: 4.4rem;
-  color: var(--color-text);
-  background-color: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.step:first-child {
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
-}
-
-.step:last-child {
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-}
-
-.step:hover {
-  color: var(--color-on-accent);
-  background-color: var(--color-accent);
-}
-
-.step[aria-disabled='true'] {
-  color: var(--color-text-muted);
-  background-color: var(--color-surface-raised);
-  cursor: default;
-}
-
-.stepIcon {
-  width: 2rem;
-  height: 2rem;
-}
-
-.quantity {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 5.6rem;
-  min-height: 4.4rem;
-  font-size: var(--text-base);
-  font-weight: 600;
-  text-align: center;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-inline: 0;
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  box-shadow: var(--shadow-hard-md);
 }
 
 .add {
@@ -222,21 +125,6 @@
   position: absolute;
   left: 0;
   bottom: calc(100% + var(--space-2));
-}
-
-.error {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  background-color: var(--color-surface-raised);
-  border-radius: var(--radius-md);
-}
-
-.error {
-  color: var(--color-accent-text);
 }
 
 @media (min-width: 720px) {
@@ -271,45 +159,6 @@
     padding-block: var(--space-3) var(--space-9);
   }
 
-  .backdrop {
-    inset: 0;
-    height: auto;
-  }
-
-  .panel {
-    clip-path: polygon(
-      0% 0%,
-      59.5% 0%,
-      46.5% 61%,
-      48% 64%,
-      45.5% 100%,
-      0% 100%
-    );
-  }
-
-  .halftone {
-    width: 30rem;
-    height: 18rem;
-    clip-path: polygon(0% 0%, 100% 30%, 100% 100%, 0% 100%);
-  }
-
-  .slash {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-bg);
-    clip-path: polygon(
-      58% 0%,
-      61% 0%,
-      48% 60%,
-      50% 62%,
-      47% 100%,
-      44% 100%,
-      46.5% 64%,
-      45% 61%
-    );
-  }
-
   .backLink {
     grid-area: back;
   }
@@ -327,18 +176,12 @@
 
   .frame {
     border-width: 1rem;
-    box-shadow: 1.4rem 1.4rem 0 #000;
+    box-shadow: var(--shadow-hard-lg);
   }
 
   .info {
     grid-area: info;
     align-self: center;
     padding-block: var(--space-7);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step {
-    transition: none;
   }
 }

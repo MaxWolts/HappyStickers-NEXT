@@ -2,7 +2,6 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { useGSAP } from '@lib/gsap'
 import { formatPrice } from '@lib/formatPrice'
 import {
   useCartMutations,
@@ -10,8 +9,8 @@ import {
   MAX_CART_QUANTITY,
   type CartItemType,
 } from '@store/Cart'
-import { MinusIcon, PlusIcon, TrashIcon } from './CartIcons'
-import { isMotionAllowed, popQuantity } from './cartMotion'
+import QuantityStepper from '@components/QuantityStepper/QuantityStepper'
+import TrashIcon from '@components/Icons/TrashIcon'
 import styles from './styles.module.css'
 
 type CartStickerProps = {
@@ -21,30 +20,11 @@ type CartStickerProps = {
 
 const CartSticker = ({ cartItem, onRemove }: CartStickerProps) => {
   const stickerRef = useRef<HTMLLIElement>(null)
-  const quantityRef = useRef<HTMLOutputElement>(null)
   const { setQuantity } = useCartMutations()
-  const { contextSafe } = useGSAP({ scope: stickerRef })
 
-  const quantityId = `cart-quantity-${cartItem.id}`
-  const isAtMin = cartItem.quantity <= MIN_CART_QUANTITY
-  const isAtMax = cartItem.quantity >= MAX_CART_QUANTITY
+  const decreaseQuantity = () => setQuantity(cartItem.id, cartItem.quantity - 1)
 
-  const animateQuantity = () => {
-    if (!quantityRef.current || !isMotionAllowed()) return
-    popQuantity(quantityRef.current)
-  }
-
-  const decreaseQuantity = () => {
-    if (isAtMin) return
-    setQuantity(cartItem.id, cartItem.quantity - 1)
-    contextSafe(animateQuantity)()
-  }
-
-  const increaseQuantity = () => {
-    if (isAtMax) return
-    setQuantity(cartItem.id, cartItem.quantity + 1)
-    contextSafe(animateQuantity)()
-  }
+  const increaseQuantity = () => setQuantity(cartItem.id, cartItem.quantity + 1)
 
   const removeSticker = () => {
     if (!stickerRef.current) return
@@ -69,37 +49,23 @@ const CartSticker = ({ cartItem, onRemove }: CartStickerProps) => {
           onClick={removeSticker}
           aria-label={`Quitar ${cartItem.name} del carrito`}
         >
-          <TrashIcon />
+          <TrashIcon className={styles.icon} />
         </button>
       </div>
       <p className={styles.name}>{cartItem.name}</p>
-      <div className={styles.chips}>
-        <button
-          type="button"
-          className={styles.chip}
-          onClick={decreaseQuantity}
-          aria-label={`Quitar uno de ${cartItem.name}`}
-          aria-disabled={isAtMin}
-        >
-          <MinusIcon />
-        </button>
-        <label htmlFor={quantityId} className={styles.visuallyHidden}>
-          Cantidad de {cartItem.name}
-        </label>
-        <output id={quantityId} ref={quantityRef} className={styles.quantity}>
-          <span aria-hidden="true">×</span>
-          {cartItem.quantity}
-        </output>
-        <button
-          type="button"
-          className={styles.chip}
-          onClick={increaseQuantity}
-          aria-label={`Añadir uno de ${cartItem.name}`}
-          aria-disabled={isAtMax}
-        >
-          <PlusIcon />
-        </button>
-      </div>
+      <QuantityStepper
+        value={cartItem.quantity}
+        min={MIN_CART_QUANTITY}
+        max={MAX_CART_QUANTITY}
+        onDecrement={decreaseQuantity}
+        onIncrement={increaseQuantity}
+        decrementLabel={`Quitar uno de ${cartItem.name}`}
+        incrementLabel={`Añadir uno de ${cartItem.name}`}
+        outputId={`cart-quantity-${cartItem.id}`}
+        label={`Cantidad de ${cartItem.name}`}
+        variant="chip"
+        popOnChange
+      />
       <p className={styles.linePrice}>
         {formatPrice(cartItem.price * cartItem.quantity)}
       </p>

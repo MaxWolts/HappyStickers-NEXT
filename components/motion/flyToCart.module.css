@@ -1,5 +1,5 @@
 .clone {
-  z-index: 30;
+  z-index: var(--depth-overlay);
   position: fixed;
   top: 0;
   left: 0;
@@ -11,7 +11,7 @@
   background-color: var(--color-bg);
   border: 0.2rem solid var(--color-text);
   border-radius: var(--radius-lg);
-  box-shadow: 0.3rem 0.3rem 0 #000;
+  box-shadow: var(--shadow-hard-xs);
   pointer-events: none;
   visibility: hidden;
 }

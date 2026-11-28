@@ -2,9 +2,8 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP, motionAllowedQuery } from '@lib/gsap'
-
-const HIDDEN_SWEEP = 'polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)'
-const VISIBLE_SWEEP = 'polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)'
+import { dropCutoutLetters } from './dropCutoutLetters'
+import { HIDDEN_SWEEP, VISIBLE_SWEEP } from './sweep'
 
 type DiagonalEntranceProps = {
   children: React.ReactNode
@@ -45,18 +44,17 @@ const DiagonalEntrance = ({ children, className }: DiagonalEntranceProps) => {
             },
             0.15,
           )
-          .from(
-            '[data-cutout-letter]',
-            {
-              autoAlpha: 0,
-              yPercent: -80,
-              rotation: -30,
-              duration: 0.5,
-              ease: 'back.out(1.6)',
-              stagger: 0.03,
-            },
-            0.3,
-          )
+
+        dropCutoutLetters(introTimeline, {
+          from: {
+            autoAlpha: 0,
+            yPercent: -80,
+            rotation: -30,
+            duration: 0.5,
+            stagger: 0.03,
+          },
+          position: 0.3,
+        })
 
         if (popElements.length > 0) {
           introTimeline.from(

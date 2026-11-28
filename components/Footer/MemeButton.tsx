@@ -4,9 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import memeOne from '@images/1.jpg'
 import memeTwo from '@images/2.jpg'
+import { reducedMotionQuery } from '@lib/gsap'
 import styles from './styles.module.css'
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+type MemeState = 'idle' | 'first' | 'second' | 'third'
+
+const SECOND_FRAME_DELAY_MS = 500
+const BONK_DELAY_MS = 1000
+const HIDE_DELAY_MS = 1500
 const BONK_SOUND_URL =
   'https://res.cloudinary.com/max-wolts/video/upload/v1670534752/Bonk_Sound_Effect_x4lkjr.mp3'
 
@@ -17,7 +22,7 @@ const preloadImage = (src: string) => {
 }
 
 const MemeButton = () => {
-  const [memeState, setMemeState] = useState('false')
+  const [memeState, setMemeState] = useState<MemeState>('idle')
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([])
   const preloadedRef = useRef(false)
@@ -48,19 +53,20 @@ const MemeButton = () => {
   }
 
   const activateMeme = () => {
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return
+    if (window.matchMedia(reducedMotionQuery).matches) return
     preloadMeme()
     timeoutsRef.current.forEach(clearTimeout)
-    setMemeState('firts')
+    setMemeState('first')
     timeoutsRef.current = [
-      setTimeout(() => setMemeState('second'), 500),
+      setTimeout(() => setMemeState('second'), SECOND_FRAME_DELAY_MS),
       setTimeout(() => {
-        setMemeState('three')
+        setMemeState('third')
         playBonk()
-      }, 1000),
-      setTimeout(() => setMemeState('false'), 1500),
+      }, BONK_DELAY_MS),
+      setTimeout(() => setMemeState('idle'), HIDE_DELAY_MS),
     ]
   }
+
   return (
     <>
       <button
@@ -90,9 +96,9 @@ const MemeButton = () => {
           No tocar
         </span>
       </button>
-      {memeState !== 'false' ? (
+      {memeState !== 'idle' ? (
         <div className={styles.memeContainer}>
-          {memeState === 'firts' ? (
+          {memeState === 'first' ? (
             <Image
               className={styles.memeImage}
               src={memeOne}

@@ -2,11 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { reducedMotionQuery } from '@lib/gsap'
 
-const CATALOG_HREF = '/#catalogo'
-const CATALOG_ID = 'catalogo'
-const CATALOG_TITLE_ID = 'catalogo-title'
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+export const CATALOG_ID = 'catalogo'
+export const CATALOG_TITLE_ID = 'catalogo-title'
+export const CATALOG_HREF = `/#${CATALOG_ID}`
 
 type CatalogLinkProps = Omit<React.ComponentProps<typeof Link>, 'href'> & {
   onNavigate?: () => void
@@ -31,7 +31,7 @@ const CatalogLink = ({
 
     event.preventDefault()
 
-    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches
+    const reducedMotion = window.matchMedia(reducedMotionQuery).matches
     catalog.scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth',
       block: 'start',

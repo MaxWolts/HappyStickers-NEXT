@@ -14,7 +14,7 @@
   display: inline-block;
   padding: 0.04em 0.14em;
   line-height: 1;
-  box-shadow: 0.3rem 0.3rem 0 #000;
+  box-shadow: var(--shadow-hard-xs);
 }
 
 .letter:nth-child(3n + 2) {
@@ -52,13 +52,4 @@
   font-weight: 600;
   color: var(--color-accent);
   background-color: var(--color-text);
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

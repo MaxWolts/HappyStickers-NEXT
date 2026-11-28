@@ -1,21 +1,16 @@
-import { gsap, Flip, motionAllowedQuery } from '@lib/gsap'
+import { gsap } from '@lib/gsap'
+import { Flip } from '@lib/gsapFlip'
+import { dropCutoutLetters } from '@components/motion/dropCutoutLetters'
 
-export const isMotionAllowed = () =>
-  window.matchMedia(motionAllowedQuery).matches
-
-const dropLetters = (timeline: gsap.core.Timeline) =>
-  timeline.from('[data-cutout-letter]', {
-    y: -40,
-    autoAlpha: 0,
-    duration: 0.6,
-    ease: 'back.out(1.6)',
-    stagger: 0.03,
+const dropTitleLetters = (timeline: gsap.core.Timeline) =>
+  dropCutoutLetters(timeline, {
+    from: { y: -40, autoAlpha: 0, duration: 0.6, stagger: 0.03 },
   })
 
 export const playStickerSheetEntrance = () => {
   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-  dropLetters(timeline)
+  dropTitleLetters(timeline)
     .from('[data-cart-sheet]', { y: 60, autoAlpha: 0, duration: 0.7 }, 0.1)
     .from(
       '[data-cart-sticker]',
@@ -36,7 +31,7 @@ export const playStickerSheetEntrance = () => {
 export const playEmptySheetEntrance = () => {
   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-  dropLetters(timeline)
+  dropTitleLetters(timeline)
     .from('[data-cart-sheet]', { y: 60, autoAlpha: 0, duration: 0.7 }, 0.1)
     .from(
       '[data-cart-slot]',
@@ -67,10 +62,3 @@ export const reflowStickers = (
     duration: 0.5,
     ease: 'power2.inOut',
   })
-
-export const popQuantity = (quantity: Element) =>
-  gsap.fromTo(
-    quantity,
-    { scale: 1.35 },
-    { scale: 1, duration: 0.3, ease: 'back.out(3)' },
-  )

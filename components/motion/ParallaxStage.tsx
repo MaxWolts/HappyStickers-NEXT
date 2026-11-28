@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP, motionAllowedQuery, finePointerQuery } from '@lib/gsap'
+import '@lib/gsapScrollTrigger'
 import styles from './ParallaxStage.module.css'
 
 const POINTER_DISTANCE_PER_DEPTH = 12

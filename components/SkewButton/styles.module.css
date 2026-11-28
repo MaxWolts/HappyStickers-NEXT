@@ -15,7 +15,7 @@
   background-color: var(--color-accent);
   border: none;
   box-shadow:
-    0.6rem 0.6rem 0 #000,
+    var(--shadow-hard-md),
     0.6rem 0.6rem 0 2px var(--color-text);
   cursor: pointer;
   transform: skewX(-12deg);
@@ -26,7 +26,7 @@
 
 .button:hover {
   box-shadow:
-    0.8rem 0.8rem 0 #000,
+    0.8rem 0.8rem 0 var(--color-ink),
     0.8rem 0.8rem 0 2px var(--color-text);
 }
 

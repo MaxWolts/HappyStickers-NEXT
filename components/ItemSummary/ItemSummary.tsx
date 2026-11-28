@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Backdrop from '@components/Backdrop/Backdrop'
 import CatalogLink from '@components/CatalogLink/CatalogLink'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import DiagonalEntrance from '@components/motion/DiagonalEntrance'
@@ -26,17 +27,16 @@ const BackIcon = () => (
   </svg>
 )
 
-function ItemSummary({ item }: ItemSummaryProps) {
+const ItemSummary = ({ item }: ItemSummaryProps) => {
   return (
     <section className={styles.summary} data-fly-scope>
       <DiagonalEntrance className={styles.stage}>
-        <div className={styles.backdrop} data-entrance-sweep aria-hidden="true">
-          <div className={styles.panel} />
-          <div className={styles.halftone} />
-        </div>
-        <div className={styles.backdrop} data-entrance-sweep aria-hidden="true">
-          <div className={styles.slash} />
-        </div>
+        <Backdrop
+          variant="item"
+          layers={['panel', 'halftone']}
+          sweep="entrance"
+        />
+        <Backdrop variant="item" layers={['slash']} sweep="entrance" />
 
         <CatalogLink className={styles.backLink} data-entrance-fade>
           <BackIcon />
@@ -71,7 +71,7 @@ function ItemSummary({ item }: ItemSummaryProps) {
           <p className={styles.description} data-entrance-fade>
             {item.description}
           </p>
-          <AddToCart product={item} />
+          <AddToCart item={item} />
         </div>
       </DiagonalEntrance>
     </section>

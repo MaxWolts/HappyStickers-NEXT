@@ -1,4 +1,5 @@
-import { gsap, motionAllowedQuery } from '@lib/gsap'
+import { gsap, isMotionAllowed } from '@lib/gsap'
+import '@lib/gsapMotionPath'
 import styles from './flyToCart.module.css'
 
 const ARC_LIFT_PX = 140
@@ -69,7 +70,7 @@ const bumpCartBadge = (target: HTMLElement) => {
 }
 
 export const flyToCart = (trigger: HTMLElement): CartFlight | null => {
-  if (!window.matchMedia(motionAllowedQuery).matches) {
+  if (!isMotionAllowed()) {
     return null
   }
 

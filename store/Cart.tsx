@@ -12,7 +12,7 @@ export type CartAction =
   | { type: 'set'; id: TItemId; quantity: number }
 
 export const MIN_CART_QUANTITY = 1
-export const MAX_CART_QUANTITY = 25
+export const MAX_CART_QUANTITY = 99
 
 const defaultState = {} as CartState
 
@@ -40,7 +40,7 @@ const addItem = (state: CartState, item: TItem, qtyToAdd: number) => {
   const existingCartItem = state[item.id]
 
   if (existingCartItem != undefined) {
-    const quantity = existingCartItem.quantity + qtyToAdd
+    const quantity = clampQuantity(existingCartItem.quantity + qtyToAdd)
     return {
       ...state,
       [item.id]: {
@@ -54,7 +54,7 @@ const addItem = (state: CartState, item: TItem, qtyToAdd: number) => {
     ...state,
     [item.id]: {
       ...item,
-      quantity: qtyToAdd,
+      quantity: clampQuantity(qtyToAdd),
     },
   }
 }

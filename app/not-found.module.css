@@ -10,24 +10,6 @@
   padding: var(--space-7) var(--content-gutter) var(--space-8);
 }
 
-.backdrop {
-  position: absolute;
-  inset: auto 0 0;
-  height: 46rem;
-  pointer-events: none;
-}
-
-.panel {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
-  clip-path: polygon(0% 18%, 100% 0%, 100% 100%, 0% 100%);
-}
-
-.halftone {
-  display: none;
-}
-
 .copy {
   position: relative;
   display: flex;
@@ -109,27 +91,6 @@
     min-height: 64rem;
     column-gap: var(--space-7);
     padding-block: var(--space-8) var(--space-9);
-  }
-
-  .backdrop {
-    inset: 0;
-    height: auto;
-  }
-
-  .panel {
-    clip-path: polygon(52% 0%, 100% 0%, 100% 100%, 44% 100%);
-  }
-
-  .halftone {
-    display: block;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 36rem;
-    height: 20rem;
-    background-image: radial-gradient(var(--color-bg) 1.6px, transparent 1.9px);
-    background-size: 11px 11px;
-    clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
   }
 
   .copy {

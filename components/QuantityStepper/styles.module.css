@@ -1,0 +1,117 @@
+.detail {
+  display: flex;
+  align-items: center;
+}
+
+.detailButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.detailButton:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.detailButton:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.detailButton:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.detailButton[aria-disabled='true'] {
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-raised);
+  cursor: default;
+}
+
+.detailValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  min-height: 4.4rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-inline: 0;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.chipButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: var(--color-bg);
+  background-color: var(--color-on-accent);
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chipButton:hover {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.chipButton[aria-disabled='true'] {
+  color: var(--color-border);
+  background-color: var(--color-on-accent);
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.chipValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.8rem;
+  height: 3.6rem;
+  padding: 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-on-accent);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-pill);
+  transform: rotate(-4deg);
+}
+
+.icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailButton,
+  .chipButton {
+    transition: none;
+  }
+}

@@ -2,11 +2,14 @@
 
 import { useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import CartBadge from '@components/CartBadge/CartBadge'
 import CatalogLink from '@components/CatalogLink/CatalogLink'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
 import Menu, { MENU_ID } from '@components/Menu/Menu'
+import { describeCart } from '@lib/describeCart'
 import { useCart } from '@store/Cart'
-import styles from './style.module.css'
+import styles from './styles.module.css'
 
 const CartIcon = () => (
   <svg
@@ -26,22 +29,24 @@ const CartIcon = () => (
   </svg>
 )
 
-const describeCart = (cartCount: number) =>
-  cartCount === 1 ? 'Carrito, 1 sticker' : `Carrito, ${cartCount} stickers`
-
 const Header = () => {
-  const [openMenu, setOpenMenu] = useState<boolean>(false)
+  const pathname = usePathname()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [menuPathname, setMenuPathname] = useState(pathname)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { count: cartCount } = useCart()
 
+  if (pathname !== menuPathname) {
+    setMenuPathname(pathname)
+    setIsMenuOpen(false)
+  }
+
   const handleMenuOpen = () => {
-    setOpenMenu(true)
-    document.body.classList.add('body-scroll-lock')
+    setIsMenuOpen(true)
   }
 
   const handleMenuClose = () => {
-    setOpenMenu(false)
-    document.body.classList.remove('body-scroll-lock')
+    setIsMenuOpen(false)
     menuButtonRef.current?.focus({ preventScroll: true })
   }
 
@@ -64,19 +69,7 @@ const Header = () => {
           data-cart-target
         >
           <CartIcon />
-          {cartCount > 0 ? (
-            <span
-              className={
-                cartCount >= 10
-                  ? `${styles.count} ${styles.countWide}`
-                  : styles.count
-              }
-              aria-hidden="true"
-              data-cart-badge
-            >
-              {cartCount > 99 ? '99+' : cartCount}
-            </span>
-          ) : null}
+          <CartBadge count={cartCount} variant="header" />
         </Link>
         <button
           ref={menuButtonRef}
@@ -84,14 +77,14 @@ const Header = () => {
           className={styles.menu}
           onClick={handleMenuOpen}
           aria-label="Abrir menú"
-          aria-expanded={openMenu}
+          aria-expanded={isMenuOpen}
           aria-controls={MENU_ID}
         >
           <span className={styles.menuLine} />
           <span className={styles.menuLine} />
         </button>
       </div>
-      <Menu open={openMenu} onClose={handleMenuClose} />
+      <Menu open={isMenuOpen} onClose={handleMenuClose} />
     </header>
   )
 }

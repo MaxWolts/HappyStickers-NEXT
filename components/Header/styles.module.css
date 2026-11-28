@@ -1,5 +1,5 @@
 .header {
-  z-index: 10;
+  z-index: var(--depth-header);
   position: sticky;
   top: 0;
   display: grid;
@@ -101,7 +101,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  filter: drop-shadow(0.3rem 0.3rem 0 #000);
+  filter: drop-shadow(var(--shadow-hard-xs));
   transition: transform 0.15s;
 }
 
@@ -109,9 +109,9 @@
 .menu::before {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: var(--depth-below);
   inset: 0;
-  clip-path: polygon(0% 12%, 94% 0%, 100% 86%, 6% 100%);
+  clip-path: var(--clip-jagged-chip);
   transition: transform 0.25s ease-out;
 }
 
@@ -150,47 +150,6 @@
 .cartIcon {
   width: 2.6rem;
   height: 2.6rem;
-}
-
-.count {
-  position: absolute;
-  top: -0.8rem;
-  right: -0.8rem;
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-accent);
-  background-color: var(--color-text);
-  clip-path: polygon(
-    50% 0%,
-    61% 30%,
-    95% 25%,
-    70% 50%,
-    95% 78%,
-    60% 70%,
-    50% 100%,
-    40% 70%,
-    5% 78%,
-    30% 50%,
-    5% 25%,
-    39% 30%
-  );
-}
-
-.countWide {
-  top: -0.7rem;
-  right: -1rem;
-  width: auto;
-  min-width: 2.8rem;
-  height: 2.2rem;
-  padding-inline: 0.5rem;
-  letter-spacing: -0.02em;
-  clip-path: polygon(0% 18%, 12% 0%, 90% 6%, 100% 40%, 94% 100%, 8% 88%);
-  rotate: -6deg;
 }
 
 .menu {

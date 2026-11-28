@@ -1,16 +1,14 @@
-'use client'
-
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Flip } from 'gsap/Flip'
-import { Draggable } from 'gsap/Draggable'
-import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, Flip, Draggable, MotionPathPlugin)
+gsap.registerPlugin(useGSAP)
 
 export const motionAllowedQuery = '(prefers-reduced-motion: no-preference)'
+export const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 export const finePointerQuery = '(hover: hover) and (pointer: fine)'
 export const motionAndFinePointerQuery = `${motionAllowedQuery} and ${finePointerQuery}`
 
-export { gsap, useGSAP, ScrollTrigger, Flip, Draggable, MotionPathPlugin }
+export const isMotionAllowed = () =>
+  window.matchMedia(motionAllowedQuery).matches
+
+export { gsap, useGSAP }

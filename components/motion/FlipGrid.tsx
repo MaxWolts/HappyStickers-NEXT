@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { gsap, useGSAP, Flip, motionAllowedQuery } from '@lib/gsap'
+import { gsap, useGSAP, isMotionAllowed } from '@lib/gsap'
+import { Flip } from '@lib/gsapFlip'
 
 type FlipGridProps = {
   children: React.ReactNode
@@ -13,8 +14,6 @@ type LayoutSnapshot = {
   layoutKey: string
   flipState: Flip.FlipState | null
 }
-
-const isMotionAllowed = () => window.matchMedia(motionAllowedQuery).matches
 
 const fadeInEnteringItems = (enteringElements: Element[]) =>
   gsap.fromTo(

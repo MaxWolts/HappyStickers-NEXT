@@ -8,6 +8,7 @@
   --color-accent: #e0144c;
   --color-accent-text: #ff7a9c;
   --color-on-accent: #ffffff;
+  --color-ink: #000;
 
   --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
@@ -19,8 +20,6 @@
   --text-xl: 2rem;
   --text-2xl: 2.4rem;
   --text-3xl: 3.2rem;
-  --text-4xl: 4rem;
-  --text-5xl: 5.6rem;
   --text-display: clamp(4.8rem, 8vw, 9.6rem);
 
   --leading-tight: 1.1;
@@ -35,23 +34,47 @@
   --space-7: 4.8rem;
   --space-8: 6.4rem;
   --space-9: 9.6rem;
-  --space-10: 12.8rem;
   --space-gutter: 5%;
   --content-max: 160rem;
   --content-gutter: var(--space-gutter);
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.6rem;
   --radius-pill: 999px;
 
-  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.25);
-  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.35);
-  --shadow-3: 0 20px 60px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 0.8rem 2.4rem rgb(0 0 0 / 0.35);
+  --shadow-hard-xs: 0.3rem 0.3rem 0 var(--color-ink);
+  --shadow-hard-sm: 0.4rem 0.4rem 0 var(--color-ink);
+  --shadow-hard-md: 0.6rem 0.6rem 0 var(--color-ink);
+  --shadow-hard-lg: 1.4rem 1.4rem 0 var(--color-ink);
 
-  --depth-1: 1;
-  --depth-2: 2;
-  --depth-3: 3;
+  --clip-jagged-tag: polygon(
+    0% 18%,
+    12% 0%,
+    90% 6%,
+    100% 40%,
+    94% 100%,
+    8% 88%
+  );
+  --clip-jagged-chip: polygon(0% 12%, 94% 0%, 100% 86%, 6% 100%);
+  --clip-jagged-label: polygon(0% 8%, 96% 0%, 100% 88%, 4% 100%);
+
+  --halftone-dot: 0.16rem;
+  --halftone-fade: 0.19rem;
+  --halftone-size: 1.1rem;
+  --halftone-size-sm: 0.9rem;
+
+  --depth-below: -1;
+  --depth-base: 0;
+  --depth-raised: 1;
+  --depth-float: 2;
+  --depth-stack: 3;
+  --depth-lift: 4;
+  --depth-sticky: 5;
+  --depth-header: 10;
+  --depth-menu: 20;
+  --depth-overlay: 30;
+  --depth-toast: 999;
   --perspective: 1000px;
 }
 

@@ -1,10 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import {
+  CATALOG_ID,
+  CATALOG_TITLE_ID,
+} from '@components/CatalogLink/CatalogLink'
 import Item from '@components/Item/Item'
 import Searcher from '@components/Searcher/Searcher'
 import FlipGrid from '@components/motion/FlipGrid'
 import Reveal from '@components/motion/Reveal'
+import { pluralizeStickers } from '@lib/pluralize'
 import styles from './styles.module.css'
 
 type SortOrder = 'catalog' | 'name'
@@ -12,7 +17,7 @@ type SortOrder = 'catalog' | 'name'
 const CARD_IMAGE_SIZES =
   '(min-width: 1100px) 22vw, (min-width: 720px) 30vw, 45vw'
 
-type ItemListProps = {
+type ItemsProps = {
   items: TItem[]
 }
 
@@ -35,10 +40,7 @@ const sortItems = (items: TItem[], sortOrder: SortOrder) => {
   return items
 }
 
-const describeResultCount = (count: number) =>
-  count === 1 ? '1 sticker' : `${count} stickers`
-
-function Items({ items }: ItemListProps) {
+const Items = ({ items }: ItemsProps) => {
   const [searchText, setSearchText] = useState<string>('')
   const [sortOrder, setSortOrder] = useState<SortOrder>('catalog')
   const visibleItems = sortItems(
@@ -52,16 +54,16 @@ function Items({ items }: ItemListProps) {
 
   return (
     <section
-      id="catalogo"
+      id={CATALOG_ID}
       className={styles.catalog}
-      aria-labelledby="catalogo-title"
+      aria-labelledby={CATALOG_TITLE_ID}
     >
       <div className={styles.heading}>
-        <h2 id="catalogo-title" className={styles.title} tabIndex={-1}>
+        <h2 id={CATALOG_TITLE_ID} className={styles.title} tabIndex={-1}>
           Catálogo
         </h2>
         <p className={styles.resultCount} aria-live="polite">
-          {describeResultCount(visibleItems.length)}
+          {pluralizeStickers(visibleItems.length)}
         </p>
       </div>
 

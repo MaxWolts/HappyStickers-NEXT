@@ -38,7 +38,7 @@ const CutoutLetters = ({ text, className }: CutoutLettersProps) => {
 
   return (
     <>
-      <span className={styles.visuallyHidden}>{text}</span>
+      <span className="visually-hidden">{text}</span>
       <span className={wordsClassName} aria-hidden="true">
         {words.map((letters, wordIndex) => (
           <span key={wordIndex} className={styles.word}>

@@ -1,5 +1,5 @@
 .skipLink {
-  z-index: 20;
+  z-index: var(--depth-menu);
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
@@ -11,7 +11,7 @@
   color: var(--color-on-accent);
   text-decoration: none;
   background-color: var(--color-accent);
-  box-shadow: 0.3rem 0.3rem 0 #000;
+  box-shadow: var(--shadow-hard-xs);
   transform: translateY(-200%);
 }
 

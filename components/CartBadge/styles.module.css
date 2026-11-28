@@ -1,0 +1,78 @@
+.headerStar {
+  position: absolute;
+  top: -0.8rem;
+  right: -0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  background-color: var(--color-text);
+  clip-path: polygon(
+    50% 0%,
+    61% 30%,
+    95% 25%,
+    70% 50%,
+    95% 78%,
+    60% 70%,
+    50% 100%,
+    40% 70%,
+    5% 78%,
+    30% 50%,
+    5% 25%,
+    39% 30%
+  );
+}
+
+.headerWide {
+  top: -0.7rem;
+  right: -1rem;
+  width: auto;
+  min-width: 2.8rem;
+  height: 2.2rem;
+  padding-inline: 0.5rem;
+  letter-spacing: -0.02em;
+  clip-path: var(--clip-jagged-tag);
+  rotate: -6deg;
+}
+
+.menuStar {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  margin-left: 0.4em;
+  font-size: 0.45em;
+  line-height: 1;
+  vertical-align: middle;
+  letter-spacing: 0;
+  color: var(--color-accent);
+  text-shadow: none;
+  background-color: var(--color-text);
+  clip-path: polygon(
+    50% 0%,
+    61% 30%,
+    95% 25%,
+    70% 50%,
+    95% 78%,
+    60% 70%,
+    50% 100%,
+    40% 70%,
+    5% 78%,
+    30% 50%,
+    5% 25%,
+    39% 30%
+  );
+}
+
+.menuWide {
+  width: auto;
+  min-width: 1.5em;
+  height: 1.2em;
+  padding-inline: 0.25em;
+  clip-path: var(--clip-jagged-tag);
+  rotate: -6deg;
+}

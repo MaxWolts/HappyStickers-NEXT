@@ -35,7 +35,7 @@ const AddToCartButton = ({ item, className }: AddToCartButtonProps) => {
       data-added={isAdded}
     >
       <AddButtonLabel isAdded={isAdded} />
-      <span className={styles.visuallyHidden} aria-live="polite">
+      <span className="visually-hidden" aria-live="polite">
         {isAdded ? 'Añadido' : ''}
       </span>
     </button>

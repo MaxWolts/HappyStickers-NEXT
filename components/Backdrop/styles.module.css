@@ -1,0 +1,342 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+}
+
+.slash {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+}
+
+.halftone {
+  --halftone-color: var(--color-bg);
+
+  position: absolute;
+  background-image: radial-gradient(
+    var(--halftone-color) var(--halftone-dot),
+    transparent var(--halftone-fade)
+  );
+  background-size: var(--halftone-size) var(--halftone-size);
+}
+
+.featured .panel {
+  clip-path: polygon(0% 27%, 100% 15%, 100% 100%, 0% 100%);
+}
+
+.featured .halftone {
+  top: 14%;
+  right: 0;
+  width: 55%;
+  height: 22%;
+  clip-path: polygon(0% 40%, 100% 0%, 100% 70%, 0% 100%);
+}
+
+.featured .slash {
+  clip-path: polygon(0% 26%, 100% 14%, 100% 16%, 55% 21%, 57% 23%, 0% 28.5%);
+}
+
+.item {
+  inset: 0 0 auto;
+  height: 40rem;
+}
+
+.item .panel {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 78%, 0% 100%);
+}
+
+.item .halftone {
+  left: 0;
+  bottom: 0;
+  width: 60%;
+  height: 40%;
+  clip-path: polygon(0% 30%, 100% 0%, 100% 40%, 0% 100%);
+}
+
+.item .slash {
+  display: none;
+}
+
+.cart {
+  inset: 0 0 auto;
+  height: 18rem;
+}
+
+.cart .panel {
+  clip-path: polygon(0% 0%, 100% 0%, 70% 100%, 0% 100%);
+}
+
+.cart .halftone {
+  left: 0;
+  bottom: 0;
+  width: 60%;
+  height: 50%;
+  clip-path: polygon(0% 30%, 100% 0%, 100% 40%, 0% 100%);
+}
+
+.footer .panel {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 38%, 0% 50%);
+}
+
+.footer .slash {
+  display: none;
+}
+
+.footer .halftone {
+  --halftone-color: var(--color-accent);
+
+  inset: auto 0 0 auto;
+  width: 60%;
+  height: 40%;
+  clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: 0.6;
+}
+
+.menu .panel {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 58%, 0% 76%);
+}
+
+.menu .slash {
+  display: none;
+}
+
+.menu .halftone {
+  --halftone-color: var(--color-accent);
+
+  inset: auto 0 0;
+  height: 30%;
+}
+
+.about .panel {
+  clip-path: polygon(0% 18%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.about .slash,
+.about .halftone {
+  display: none;
+}
+
+.notFound {
+  inset: auto 0 0;
+  height: 46rem;
+}
+
+.notFound .panel {
+  clip-path: polygon(0% 18%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.notFound .halftone {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .cart {
+    height: 30rem;
+  }
+
+  .cart .panel {
+    clip-path: polygon(0% 0%, 62% 0%, 48% 100%, 0% 100%);
+  }
+
+  .cart .halftone {
+    width: 26rem;
+    height: 11rem;
+    clip-path: polygon(0% 0%, 100% 40%, 100% 100%, 0% 100%);
+  }
+}
+
+@media (min-width: 960px) {
+  .featured .panel {
+    clip-path: polygon(
+      47.5% 0%,
+      100% 0%,
+      100% 100%,
+      39.5% 100%,
+      44% 60%,
+      42.5% 56%
+    );
+  }
+
+  .featured .halftone {
+    top: 0;
+    right: 0;
+    width: 24rem;
+    height: 16rem;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 30% 100%);
+  }
+
+  .featured .slash {
+    clip-path: polygon(
+      46% 0%,
+      49% 0%,
+      44% 55%,
+      46% 58%,
+      41% 100%,
+      38% 100%,
+      42.5% 60%,
+      41% 56%
+    );
+  }
+
+  .item {
+    inset: 0;
+    height: auto;
+  }
+
+  .item .panel {
+    clip-path: polygon(
+      0% 0%,
+      59.5% 0%,
+      46.5% 61%,
+      48% 64%,
+      45.5% 100%,
+      0% 100%
+    );
+  }
+
+  .item .halftone {
+    width: 30rem;
+    height: 18rem;
+    clip-path: polygon(0% 0%, 100% 30%, 100% 100%, 0% 100%);
+  }
+
+  .item .slash {
+    display: block;
+    clip-path: polygon(
+      58% 0%,
+      61% 0%,
+      48% 60%,
+      50% 62%,
+      47% 100%,
+      44% 100%,
+      46.5% 64%,
+      45% 61%
+    );
+  }
+
+  .footer .panel {
+    clip-path: polygon(
+      0% 0%,
+      51.5% 0%,
+      47.5% 32%,
+      50.5% 38%,
+      44.5% 74%,
+      47.5% 78%,
+      43.5% 100%,
+      0% 100%
+    );
+  }
+
+  .footer .slash {
+    display: block;
+    clip-path: polygon(
+      50% 0%,
+      54% 0%,
+      49% 30%,
+      52% 36%,
+      46% 72%,
+      49% 76%,
+      45% 100%,
+      42% 100%,
+      46% 78%,
+      43% 74%,
+      49% 38%,
+      46% 32%
+    );
+  }
+
+  .footer .halftone {
+    width: 42rem;
+    height: 24rem;
+  }
+
+  .menu .panel {
+    clip-path: polygon(
+      0% 0%,
+      65.5% 0%,
+      55.5% 21%,
+      60.5% 25%,
+      50.5% 56%,
+      55.5% 60%,
+      47.5% 100%,
+      0% 100%
+    );
+  }
+
+  .menu .slash {
+    display: block;
+    clip-path: polygon(
+      64% 0%,
+      70% 0%,
+      58% 18%,
+      63% 22%,
+      53% 52%,
+      58% 55%,
+      50% 100%,
+      46% 100%,
+      54% 60%,
+      49% 56%,
+      59% 25%,
+      54% 21%
+    );
+  }
+
+  .menu .halftone {
+    inset: auto 0 0 auto;
+    width: 42rem;
+    height: 30rem;
+    clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .about .panel {
+    clip-path: polygon(60% 0%, 100% 0%, 100% 100%, 47% 100%);
+  }
+
+  .about .slash {
+    display: block;
+    clip-path: polygon(
+      55% 0%,
+      58% 0%,
+      52% 55%,
+      54% 57%,
+      46% 100%,
+      43% 100%,
+      50% 59%,
+      48.5% 56%
+    );
+  }
+
+  .about .halftone {
+    display: block;
+    right: 4rem;
+    bottom: 0;
+    width: 38rem;
+    height: 20.8rem;
+    clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .notFound {
+    inset: 0;
+    height: auto;
+  }
+
+  .notFound .panel {
+    clip-path: polygon(52% 0%, 100% 0%, 100% 100%, 44% 100%);
+  }
+
+  .notFound .halftone {
+    display: block;
+    right: 0;
+    bottom: 0;
+    width: 36rem;
+    height: 20rem;
+    clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}

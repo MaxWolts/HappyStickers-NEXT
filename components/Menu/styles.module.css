@@ -1,5 +1,5 @@
 .overlay {
-  z-index: 20;
+  z-index: var(--depth-menu);
   position: fixed;
   inset: 0;
   overflow: hidden auto;
@@ -23,34 +23,6 @@
   position: absolute;
   inset: 0;
   background-color: var(--color-bg);
-}
-
-.sweep {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.redPanel {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
-  clip-path: polygon(0% 0%, 100% 0%, 100% 58%, 0% 76%);
-}
-
-.slash {
-  display: none;
-}
-
-.halftone {
-  position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background-image: radial-gradient(
-    var(--color-accent) 1.6px,
-    transparent 1.9px
-  );
-  background-size: 11px 11px;
 }
 
 .content {
@@ -170,7 +142,7 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--color-text);
-  text-shadow: 0.5rem 0.5rem 0 #000;
+  text-shadow: 0.5rem 0.5rem 0 var(--color-ink);
   transform: rotate(var(--link-rotate)) translateX(var(--link-shift));
   transition:
     color 0.2s,
@@ -180,10 +152,10 @@
 .link::before {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: var(--depth-below);
   inset: 0;
   background-color: var(--color-text);
-  clip-path: polygon(0% 8%, 96% 0%, 100% 88%, 4% 100%);
+  clip-path: var(--clip-jagged-label);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -207,44 +179,6 @@
   opacity: 1;
 }
 
-.badge {
-  display: inline-grid;
-  place-items: center;
-  width: 1.9em;
-  height: 1.9em;
-  margin-left: 0.4em;
-  font-size: 0.45em;
-  line-height: 1;
-  vertical-align: middle;
-  letter-spacing: 0;
-  color: var(--color-accent);
-  text-shadow: none;
-  background-color: var(--color-text);
-  clip-path: polygon(
-    50% 0%,
-    61% 30%,
-    95% 25%,
-    70% 50%,
-    95% 78%,
-    60% 70%,
-    50% 100%,
-    40% 70%,
-    5% 78%,
-    30% 50%,
-    5% 25%,
-    39% 30%
-  );
-}
-
-.badgeWide {
-  width: auto;
-  min-width: 1.5em;
-  height: 1.2em;
-  padding-inline: 0.25em;
-  clip-path: polygon(0% 18%, 12% 0%, 90% 6%, 100% 40%, 94% 100%, 8% 88%);
-  rotate: -6deg;
-}
-
 .imageStage {
   display: none;
 }
@@ -252,47 +186,6 @@
 @media (min-width: 960px) {
   .scrim {
     background-color: rgb(0 0 0 / 0.75);
-  }
-
-  .redPanel {
-    clip-path: polygon(
-      0% 0%,
-      65.5% 0%,
-      55.5% 21%,
-      60.5% 25%,
-      50.5% 56%,
-      55.5% 60%,
-      47.5% 100%,
-      0% 100%
-    );
-  }
-
-  .slash {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-bg);
-    clip-path: polygon(
-      64% 0%,
-      70% 0%,
-      58% 18%,
-      63% 22%,
-      53% 52%,
-      58% 55%,
-      50% 100%,
-      46% 100%,
-      54% 60%,
-      49% 56%,
-      59% 25%,
-      54% 21%
-    );
-  }
-
-  .halftone {
-    inset: auto 0 0 auto;
-    width: 42rem;
-    height: 30rem;
-    clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 0% 100%);
   }
 
   .content {

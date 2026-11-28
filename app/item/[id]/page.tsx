@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Layout from '@components/Layout/Layout'
 import ItemSummary from '@components/ItemSummary/ItemSummary'
 import Item from '@components/Item/Item'
 import Reveal from '@components/motion/Reveal'
@@ -65,7 +64,7 @@ const ItemPage = async ({ params }: ItemPageProps) => {
   const relatedItems = pickRelatedItems(itemList, item.id)
 
   return (
-    <Layout>
+    <>
       <ItemSummary item={item} />
       <section className={styles.related} aria-labelledby="related-title">
         <h2 id="related-title" className={styles.relatedTitle}>
@@ -81,7 +80,7 @@ const ItemPage = async ({ params }: ItemPageProps) => {
           ))}
         </Reveal>
       </section>
-    </Layout>
+    </>
   )
 }
 

@@ -1,6 +1,6 @@
-import CatalogLink from '@components/CatalogLink/CatalogLink'
+import Backdrop from '@components/Backdrop/Backdrop'
 import Item from '@components/Item/Item'
-import skewButtonStyles from '@components/SkewButton/styles.module.css'
+import { SkewCatalogLink } from '@components/SkewButton/SkewButton'
 import styles from './styles.module.css'
 
 const FEATURED_IMAGE_SIZES =
@@ -13,11 +13,7 @@ type FeaturedProps = {
 const Featured = ({ items }: FeaturedProps) => {
   return (
     <section className={styles.featured} aria-labelledby="featured-title">
-      <div className={styles.backdrop} aria-hidden="true">
-        <span className={styles.panel} />
-        <span className={styles.halftone} />
-        <span className={styles.slash} />
-      </div>
+      <Backdrop variant="featured" layers={['panel', 'halftone', 'slash']} />
       <div className={styles.heading}>
         <h2 id="featured-title" className={styles.title}>
           Destacados
@@ -25,9 +21,9 @@ const Featured = ({ items }: FeaturedProps) => {
         <p className={styles.lead}>
           Los primeros del catálogo, listos para pegar.
         </p>
-        <CatalogLink className={`${skewButtonStyles.button} ${styles.action}`}>
-          <span className={skewButtonStyles.label}>Ver catálogo</span>
-        </CatalogLink>
+        <SkewCatalogLink className={styles.action}>
+          Ver catálogo
+        </SkewCatalogLink>
       </div>
       <ul className={styles.stack}>
         {items.map((item) => (

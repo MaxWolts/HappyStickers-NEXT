@@ -1,4 +1,3 @@
-import Layout from '@components/Layout/Layout'
 import Hero, { type HeroSticker } from '@components/Hero/Hero'
 import CrossedMarquee from '@components/CrossedMarquee/CrossedMarquee'
 import Featured from '@components/Featured/Featured'
@@ -36,12 +35,12 @@ const HomePage = async () => {
   const featuredItems = itemList.slice(0, FEATURED_ITEM_COUNT)
 
   return (
-    <Layout>
+    <>
       <Hero stickers={heroStickers} />
       <CrossedMarquee />
       <Featured items={featuredItems} />
       <Items items={itemList} />
-    </Layout>
+    </>
   )
 }
 

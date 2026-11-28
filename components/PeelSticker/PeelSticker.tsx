@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { gsap, useGSAP, Draggable, motionAllowedQuery } from '@lib/gsap'
+import { gsap, useGSAP, motionAllowedQuery } from '@lib/gsap'
+import { Draggable } from '@lib/gsapDraggable'
 import foldStyles from './fold.module.css'
 import styles from './styles.module.css'
 
@@ -45,18 +46,17 @@ const PeelSticker = ({ src, alt, sizes }: PeelStickerProps) => {
   const stickerRef = useRef<HTMLDivElement>(null)
   const handleRef = useRef<HTMLSpanElement>(null)
   const hintRef = useRef<HTMLParagraphElement>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
+  const peelOffRef = useRef<(() => void) | null>(null)
   const [isPeeled, setIsPeeled] = useState(false)
 
-  useGSAP(
+  const { contextSafe } = useGSAP(
     () => {
       const motionMedia = gsap.matchMedia()
 
       motionMedia.add(motionAllowedQuery, () => {
         const sticker = stickerRef.current
         const handle = handleRef.current
-        const button = buttonRef.current
-        if (!sticker || !handle || !button) return
+        if (!sticker || !handle) return
 
         gsap.from('[data-peel-entrance]', {
           autoAlpha: 0,
@@ -150,10 +150,10 @@ const PeelSticker = ({ src, alt, sizes }: PeelStickerProps) => {
           },
         })
 
-        button.addEventListener('click', peelOff)
+        peelOffRef.current = peelOff
 
         return () => {
-          button.removeEventListener('click', peelOff)
+          peelOffRef.current = null
           dragger.kill()
           sticker.style.removeProperty('--peel')
         }
@@ -163,6 +163,22 @@ const PeelSticker = ({ src, alt, sizes }: PeelStickerProps) => {
     },
     { scope: rootRef },
   )
+
+  const hideSticker = () => {
+    gsap.set([stickerRef.current, hintRef.current], { autoAlpha: 0 })
+    setIsPeeled(true)
+  }
+
+  const handlePeelClick = () => {
+    if (isPeeled) return
+
+    if (peelOffRef.current) {
+      peelOffRef.current()
+      return
+    }
+
+    contextSafe(hideSticker)()
+  }
 
   return (
     <div ref={rootRef} className={styles.peel}>
@@ -193,15 +209,15 @@ const PeelSticker = ({ src, alt, sizes }: PeelStickerProps) => {
           ¡Despégame!
         </p>
         <button
-          ref={buttonRef}
           type="button"
           className={styles.button}
+          onClick={handlePeelClick}
           aria-disabled={isPeeled}
         >
           <PeelIcon />
           {isPeeled ? 'Sticker despegado' : 'Despegar sticker'}
         </button>
-        <p className={styles.visuallyHidden} role="status">
+        <p className="visually-hidden" role="status">
           {isPeeled ? 'Sticker despegado' : ''}
         </p>
       </div>

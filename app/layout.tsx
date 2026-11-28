@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
+import Header from '@components/Header/Header'
+import Footer from '@components/Footer/Footer'
+import MarqueeBand from '@components/Marquee/MarqueeBand'
 import Providers from './providers'
+import styles from './layout.module.css'
 import '../styles/tokens.css'
 import '../global.css'
 
@@ -39,7 +43,17 @@ const RootLayout = ({ children }: RootLayoutProps) => {
       className={`${headingFont.variable} ${bodyFont.variable}`}
     >
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <a href="#main" className={styles.skipLink}>
+            Saltar al contenido
+          </a>
+          <Header />
+          <main id="main" tabIndex={-1} className={styles.main}>
+            {children}
+          </main>
+          <MarqueeBand text="HappyStickers siempre contigo" />
+          <Footer />
+        </Providers>
       </body>
     </html>
   )

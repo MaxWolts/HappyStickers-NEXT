@@ -1,14 +1,16 @@
 'use client'
 
 import { useRef } from 'react'
+import Backdrop from '@components/Backdrop/Backdrop'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
-import { gsap, useGSAP, Flip, motionAllowedQuery } from '@lib/gsap'
+import { gsap, useGSAP, motionAllowedQuery, isMotionAllowed } from '@lib/gsap'
+import { Flip } from '@lib/gsapFlip'
+import { pluralizeStickers } from '@lib/pluralize'
 import { useCart, useCartMutations, type CartItemType } from '@store/Cart'
 import CartSticker from './CartSticker'
 import CartSummaryBar from './CartSummaryBar'
 import CartEmpty from './CartEmpty'
 import {
-  isMotionAllowed,
   peelSticker,
   playEmptySheetEntrance,
   playStickerSheetEntrance,
@@ -27,7 +29,6 @@ const CartItemList = () => {
 
   const isEmpty = items.length === 0
   const designsLabel = items.length === 1 ? 'diseño' : 'diseños'
-  const stickersLabel = count === 1 ? 'sticker' : 'stickers'
 
   useGSAP(
     () => {
@@ -86,10 +87,7 @@ const CartItemList = () => {
 
   return (
     <section ref={containerRef} className={styles.cart}>
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.panel} />
-        <div className={styles.halftone} />
-      </div>
+      <Backdrop variant="cart" layers={['panel', 'halftone']} />
 
       <div className={styles.content}>
         <header className={styles.header}>
@@ -98,7 +96,7 @@ const CartItemList = () => {
           </h1>
           {isEmpty ? null : (
             <p className={styles.meta}>
-              {items.length} {designsLabel} · {count} {stickersLabel}
+              {items.length} {designsLabel} · {pluralizeStickers(count)}
             </p>
           )}
         </header>

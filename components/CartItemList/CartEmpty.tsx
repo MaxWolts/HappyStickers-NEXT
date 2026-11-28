@@ -1,5 +1,4 @@
-import CatalogLink from '@components/CatalogLink/CatalogLink'
-import skewButtonStyles from '@components/SkewButton/styles.module.css'
+import { SkewCatalogLink } from '@components/SkewButton/SkewButton'
 import styles from './styles.module.css'
 
 const SLOT_COUNT = 4
@@ -22,12 +21,10 @@ const CartEmpty = () => (
       <div role="status">
         <p className={styles.emptyTitle}>Tu hoja está vacía.</p>
         <p className={styles.emptyText}>
-          Deberá agregar algunos artículos al carrito antes de poder pagar.
+          Agrega algunos stickers al carrito antes de pagar.
         </p>
       </div>
-      <CatalogLink className={skewButtonStyles.button}>
-        <span className={skewButtonStyles.label}>Ver catálogo</span>
-      </CatalogLink>
+      <SkewCatalogLink>Ver catálogo</SkewCatalogLink>
     </div>
   </div>
 )
