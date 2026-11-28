@@ -1,5 +1,5 @@
 .related {
-  padding: var(--space-7) var(--space-gutter) var(--space-9);
+  padding: var(--space-7) var(--content-gutter) var(--space-9);
 }
 
 .relatedTitle {

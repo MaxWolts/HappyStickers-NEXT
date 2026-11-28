@@ -37,6 +37,8 @@
   --space-9: 9.6rem;
   --space-10: 12.8rem;
   --space-gutter: 5%;
+  --content-max: 160rem;
+  --content-gutter: var(--space-gutter);
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -51,4 +53,10 @@
   --depth-2: 2;
   --depth-3: 3;
   --perspective: 1000px;
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --content-gutter: calc((100% - var(--content-max)) / 2);
+  }
 }

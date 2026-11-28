@@ -1,66 +1,134 @@
 'use client'
 
 import { useRef } from 'react'
-import Image from 'next/image'
-import styles from './styles.module.css'
+import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
+import { gsap, useGSAP, Flip, motionAllowedQuery } from '@lib/gsap'
 import { useCart, useCartMutations, type CartItemType } from '@store/Cart'
+import CartSticker from './CartSticker'
+import CartSummaryBar from './CartSummaryBar'
+import CartEmpty from './CartEmpty'
+import {
+  isMotionAllowed,
+  peelSticker,
+  playEmptySheetEntrance,
+  playStickerSheetEntrance,
+  reflowStickers,
+} from './cartMotion'
+import styles from './styles.module.css'
 
 const CartItemList = () => {
-  const { items } = useCart()
+  const { items, count, subTotal } = useCart()
   const { removeFromCart } = useCartMutations()
+  const containerRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const flipStateRef = useRef<Flip.FlipState | null>(null)
+  const removingIdsRef = useRef(new Set<TItemId>())
 
   const isEmpty = items.length === 0
-  const total = items.reduce((sum, item) => sum + item.quantity, 0) * 5
+  const designsLabel = items.length === 1 ? 'diseño' : 'diseños'
+  const stickersLabel = count === 1 ? 'sticker' : 'stickers'
 
-  const handleRemove = (cartItem: CartItemType) => {
-    removeFromCart(cartItem)
+  useGSAP(
+    () => {
+      const motionMedia = gsap.matchMedia()
+
+      motionMedia.add(motionAllowedQuery, () => {
+        if (isEmpty) {
+          playEmptySheetEntrance()
+        } else {
+          playStickerSheetEntrance()
+        }
+      })
+
+      return () => motionMedia.revert()
+    },
+    { scope: containerRef, dependencies: [isEmpty], revertOnUpdate: true },
+  )
+
+  useGSAP(
+    () => {
+      const flipState = flipStateRef.current
+      const list = listRef.current
+      if (!flipState || !list) return
+
+      flipStateRef.current = null
+      reflowStickers(flipState, list.children)
+    },
+    { scope: containerRef, dependencies: [items.length] },
+  )
+
+  const { contextSafe } = useGSAP({ scope: containerRef })
+
+  const peelAndRemove = (cartItem: CartItemType, sticker: HTMLLIElement) => {
+    removingIdsRef.current.add(cartItem.id)
+    peelSticker(sticker, () => {
+      removingIdsRef.current.delete(cartItem.id)
+      if (listRef.current) {
+        flipStateRef.current = Flip.getState(listRef.current.children)
+      }
+      removeFromCart(cartItem)
+    })
+  }
+
+  const removeSticker = (cartItem: CartItemType, sticker: HTMLLIElement) => {
+    if (removingIdsRef.current.has(cartItem.id)) return
+
     headingRef.current?.focus()
+
+    if (!isMotionAllowed()) {
+      removeFromCart(cartItem)
+      return
+    }
+
+    contextSafe(peelAndRemove)(cartItem, sticker)
   }
 
   return (
-    <div className={styles.container}>
-      <h1 ref={headingRef} className={styles.title} tabIndex={-1}>
-        Carrito
-      </h1>
-      {isEmpty ? null : (
-        <ul className={styles.list}>
-          {items.map((cartItem) => (
-            <li className={styles.item} key={cartItem.id}>
-              <Image
-                className={styles.image}
-                src={cartItem.image}
-                alt=""
-                width={120}
-                height={120}
-              />
-              <div className={styles.text}>
-                <p className={styles.name}>{cartItem.name}</p>
-                <p className={styles.price}>
-                  {cartItem.quantity} x ${cartItem.price}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleRemove(cartItem)}
-                aria-label={`Quitar ${cartItem.name} del carrito`}
-              >
-                X
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className={styles.status} role="status">
+    <section ref={containerRef} className={styles.cart}>
+      <div className={styles.backdrop} aria-hidden="true">
+        <div className={styles.panel} />
+        <div className={styles.halftone} />
+      </div>
+
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <h1 ref={headingRef} className={styles.title} tabIndex={-1}>
+            <CutoutLetters text="Carrito" />
+          </h1>
+          {isEmpty ? null : (
+            <p className={styles.meta}>
+              {items.length} {designsLabel} · {count} {stickersLabel}
+            </p>
+          )}
+        </header>
+
         {isEmpty ? (
-          <p className={styles.without}>
-            Deberá agregar algunos artículos al carrito antes de poder pagar.
-          </p>
+          <CartEmpty />
         ) : (
-          <p className={styles.total}>Total: ${total},00</p>
+          <div className={styles.sheet} data-cart-sheet>
+            <p className={styles.sheetLabel} aria-hidden="true">
+              Hoja nº 1 · despega por la línea
+            </p>
+            <ul
+              ref={listRef}
+              className={styles.grid}
+              aria-label="Stickers en el carrito"
+            >
+              {items.map((cartItem) => (
+                <CartSticker
+                  key={cartItem.id}
+                  cartItem={cartItem}
+                  onRemove={removeSticker}
+                />
+              ))}
+            </ul>
+          </div>
         )}
       </div>
-    </div>
+
+      {isEmpty ? null : <CartSummaryBar subTotal={subTotal} count={count} />}
+    </section>
   )
 }
 

@@ -1,7 +1,10 @@
+import Link from 'next/link'
 import Item from '@components/Item/Item'
+import skewButtonStyles from '@components/SkewButton/styles.module.css'
 import styles from './styles.module.css'
 
-const FEATURED_IMAGE_SIZES = '(min-width: 720px) 30vw, 90vw'
+const FEATURED_IMAGE_SIZES =
+  '(min-width: 960px) 20vw, (min-width: 720px) 30vw, 28rem'
 
 type FeaturedProps = {
   items: TItem[]
@@ -10,6 +13,11 @@ type FeaturedProps = {
 const Featured = ({ items }: FeaturedProps) => {
   return (
     <section className={styles.featured} aria-labelledby="featured-title">
+      <div className={styles.backdrop} aria-hidden="true">
+        <span className={styles.panel} />
+        <span className={styles.halftone} />
+        <span className={styles.slash} />
+      </div>
       <div className={styles.heading}>
         <h2 id="featured-title" className={styles.title}>
           Destacados
@@ -17,6 +25,12 @@ const Featured = ({ items }: FeaturedProps) => {
         <p className={styles.lead}>
           Los primeros del catálogo, listos para pegar.
         </p>
+        <Link
+          href="#catalogo"
+          className={`${skewButtonStyles.button} ${styles.action}`}
+        >
+          <span className={skewButtonStyles.label}>Ver catálogo</span>
+        </Link>
       </div>
       <ul className={styles.stack}>
         {items.map((item) => (

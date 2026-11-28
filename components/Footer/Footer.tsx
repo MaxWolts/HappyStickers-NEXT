@@ -1,131 +1,120 @@
-'use client'
-
-import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  AiOutlineTwitter,
-  AiFillGithub,
-  AiFillLinkedin,
-  AiFillFire,
-} from 'react-icons/ai'
+import { AiOutlineTwitter, AiFillGithub, AiFillLinkedin } from 'react-icons/ai'
+import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
+import MemeButton from '@components/Footer/MemeButton'
 import profilePic from '@images/footer.png'
-import memeOne from '@images/1.jpg'
-import memeTwo from '@images/2.jpg'
 import styles from './styles.module.css'
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-
 const Footer = () => {
-  const [memeState, setMemeState] = useState('false')
-  const activateMeme = () => {
-    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return
-    setMemeState('firts')
-    setTimeout(() => {
-      setMemeState('second')
-    }, 500)
-    setTimeout(() => {
-      setMemeState('three')
-    }, 1000)
-    setTimeout(() => {
-      setMemeState('false')
-    }, 1500)
-  }
+  const year = new Date().getFullYear()
+
   return (
-    <>
-      <footer className={styles.footer}>
-        <div className={styles.columns}>
+    <footer className={styles.footer}>
+      <div className={styles.backdrop} aria-hidden="true">
+        <div className={styles.redPanel}></div>
+        <div className={styles.slash}></div>
+        <div className={styles.halftone}></div>
+      </div>
+
+      <div className={styles.inner}>
+        <div className={styles.left}>
           <div className={styles.brand}>
-            <p className={styles.logo}>HappyStickers</p>
+            <p className={styles.logo}>
+              <CutoutLetters text="HappyStickers" />
+            </p>
             <p className={styles.tagline}>
               Hecho con <strong>amor</strong>, <strong>café</strong> y... un
               poco de <strong>NEXT</strong> que me encontré.
             </p>
           </div>
 
-          <nav className={styles.column} aria-label="Pie de página">
-            <h2 className={styles.columnTitle}>Tienda</h2>
-            <ul className={styles.list}>
-              <li>
-                <Link href="/#catalogo" className={styles.link}>
+          <nav className={styles.nav} aria-label="Pie de página">
+            <h2 className={styles.visuallyHidden}>Tienda</h2>
+            <ul className={styles.navList}>
+              <li className={styles.navItem}>
+                <Link href="/#catalogo" className={styles.navLink}>
                   Catálogo
                 </Link>
               </li>
-              <li>
-                <Link href="/about" className={styles.link}>
+              <li className={styles.navItem}>
+                <Link href="/about" className={styles.navLink}>
                   Nosotros
                 </Link>
               </li>
-              <li>
-                <Link href="/carrito" className={styles.link}>
+              <li className={styles.navItem}>
+                <Link href="/carrito" className={styles.navLink}>
                   Carrito
                 </Link>
               </li>
             </ul>
           </nav>
+        </div>
 
-          <div className={styles.column}>
-            <h2 className={styles.columnTitle}>Redes</h2>
+        <div className={styles.right}>
+          <div className={styles.social}>
+            <h2 className={styles.visuallyHidden}>Redes</h2>
             <p className={styles.note}>
               Si quieres ver más cositas que hago o contactar conmigo, puedes
               hacerlo por cualquiera de mis redes.
             </p>
-            <ul className={styles.list}>
+            <ul className={styles.socialList}>
               <li>
-                <a href="https://twitter.com/max_wolts" className={styles.link}>
+                <a
+                  href="https://twitter.com/max_wolts"
+                  className={styles.tile}
+                  rel="noopener noreferrer"
+                  aria-label="Twitter"
+                >
                   <AiOutlineTwitter
-                    className={styles.icon}
+                    className={styles.tileIcon}
                     aria-hidden="true"
                   />
-                  Twitter
                 </a>
               </li>
               <li>
-                <a href="https://github.com/MaxWolts" className={styles.link}>
-                  <AiFillGithub className={styles.icon} aria-hidden="true" />
-                  Github
+                <a
+                  href="https://github.com/MaxWolts"
+                  className={styles.tile}
+                  rel="noopener noreferrer"
+                  aria-label="Github"
+                >
+                  <AiFillGithub
+                    className={styles.tileIcon}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
               <li>
                 <a
                   href="https://www.linkedin.com/in/maxwolts/"
-                  className={styles.link}
+                  className={styles.tile}
+                  rel="noopener noreferrer"
+                  aria-label="Linkedin"
                 >
-                  <AiFillLinkedin className={styles.icon} aria-hidden="true" />
-                  Linkedin
+                  <AiFillLinkedin
+                    className={styles.tileIcon}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
-              <li>
-                <button
-                  type="button"
-                  className={styles.link}
-                  onClick={activateMeme}
-                >
-                  <AiFillFire className={styles.icon} aria-hidden="true" />
-                  No tocar
-                </button>
-              </li>
             </ul>
+            <MemeButton />
           </div>
+          <Image
+            className={styles.image}
+            src={profilePic}
+            alt=""
+            sizes="16rem"
+          />
         </div>
-        <Image className={styles.image} src={profilePic} alt="" sizes="22rem" />
-      </footer>
-      {memeState !== 'false' ? (
-        <div className={styles.memeContainer}>
-          {memeState === 'firts' ? (
-            <Image className={styles.memeImage} src={memeOne} alt="Meme bonk" />
-          ) : (
-            <Image className={styles.memeImage} src={memeTwo} alt="Meme bonk" />
-          )}
-          {memeState === 'three' ? (
-            <audio
-              src="https://res.cloudinary.com/max-wolts/video/upload/v1670534752/Bonk_Sound_Effect_x4lkjr.mp3"
-              autoPlay={true}
-            ></audio>
-          ) : null}
-        </div>
-      ) : null}
-    </>
+
+        <p className={styles.bottom}>
+          <span>© {year} HappyStickers</span>
+          <span>Diseño y código por Max Wolts</span>
+        </p>
+      </div>
+    </footer>
   )
 }
 

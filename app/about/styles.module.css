@@ -7,7 +7,7 @@
 .stage {
   display: grid;
   gap: var(--space-7);
-  padding: var(--space-7) var(--space-gutter) var(--space-8);
+  padding: var(--space-7) var(--content-gutter) var(--space-8);
 }
 
 .backdrop {

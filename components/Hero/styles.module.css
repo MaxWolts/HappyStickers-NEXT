@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   overflow: clip;
-  padding: var(--space-7) var(--space-gutter) var(--space-6);
+  padding: var(--space-7) var(--content-gutter) var(--space-6);
 }
 
 .inner {
@@ -62,7 +62,7 @@
 }
 
 .secondaryAction {
-  display: inline-flex;
+  display: none;
   align-items: center;
   min-height: 4.4rem;
   font-weight: 500;
@@ -74,9 +74,18 @@
 }
 
 .stageFrame {
-  position: relative;
-  width: 100%;
-  height: clamp(28rem, 90vw, 44rem);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.stageFrame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgb(22 22 22 / 0.6);
 }
 
 .stage {
@@ -122,16 +131,28 @@
 }
 
 @media (min-width: 960px) {
+  .secondaryAction {
+    display: inline-flex;
+  }
+
   .hero {
     padding-block: var(--space-6);
   }
 
   .inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    min-height: calc(100svh - 8rem);
+    min-height: min(70svh, 64rem);
   }
 
   .stageFrame {
-    height: min(72rem, 78svh);
+    position: relative;
+    inset: auto;
+    height: min(56rem, 60svh);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .stageFrame::after {
+    content: none;
   }
 }

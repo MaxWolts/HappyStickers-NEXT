@@ -38,6 +38,19 @@ const Item = ({ item, imageSizes, className }: ItemProps) => {
         <h3 className={styles.name}>
           <Link href={detailHref} className={styles.detailLink}>
             {item.name}
+            <svg
+              className={styles.arrow}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M3 12h17M13 5l7 7-7 7" />
+            </svg>
           </Link>
         </h3>
         <p className={styles.price}>{formatPrice(item.price)}</p>

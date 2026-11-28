@@ -63,7 +63,7 @@
 
 .nav {
   grid-area: nav;
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: var(--space-5);
 }
@@ -206,6 +206,10 @@
 }
 
 @media (min-width: 720px) {
+  .nav {
+    display: flex;
+  }
+
   .header {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'logo nav actions';

@@ -6,11 +6,13 @@ export type CartState = {
   [key: string]: CartItemType
 }
 
-export type CartAction = {
-  type: 'add' | 'remove'
-  item: TItem
-  quantity?: number
-}
+export type CartAction =
+  | { type: 'add'; item: TItem; quantity?: number }
+  | { type: 'remove'; id: TItemId }
+  | { type: 'set'; id: TItemId; quantity: number }
+
+export const MIN_CART_QUANTITY = 1
+export const MAX_CART_QUANTITY = 25
 
 const defaultState = {} as CartState
 
@@ -31,58 +33,66 @@ const CartProvider = ({ children }: { children: React.ReactNode }) => {
   )
 }
 
-function cartReducers(
-  state: CartState,
-  { item, type, quantity: qtyToAdd = 1 }: CartAction
-) {
+const clampQuantity = (quantity: number) =>
+  Math.min(Math.max(quantity, MIN_CART_QUANTITY), MAX_CART_QUANTITY)
+
+const addItem = (state: CartState, item: TItem, qtyToAdd: number) => {
   const existingCartItem = state[item.id]
 
-  switch (type) {
-    case 'add': {
-      if (existingCartItem != undefined) {
-        const quantity = existingCartItem.quantity + qtyToAdd
-        return {
-          ...state,
-          [item.id]: {
-            ...existingCartItem,
-            quantity,
-          },
-        }
-      }
-
-      return {
-        ...state,
-        [item.id]: {
-          ...item,
-          quantity: qtyToAdd,
-        },
-      }
+  if (existingCartItem != undefined) {
+    const quantity = existingCartItem.quantity + qtyToAdd
+    return {
+      ...state,
+      [item.id]: {
+        ...existingCartItem,
+        quantity,
+      },
     }
+  }
 
-    case 'remove': {
-      if (existingCartItem == undefined) {
-        return state
-      }
+  return {
+    ...state,
+    [item.id]: {
+      ...item,
+      quantity: qtyToAdd,
+    },
+  }
+}
 
-      const quantity = existingCartItem.quantity - 1
-      if (quantity > 0) {
-        return {
-          ...state,
-          [item.id]: {
-            ...existingCartItem,
-            quantity,
-          },
-        }
-      }
+const removeItem = (state: CartState, id: TItemId) => {
+  if (state[id] == undefined) {
+    return state
+  }
 
-      const newCartItems = { ...state }
-      delete newCartItems[item.id]
-      return newCartItems
-    }
+  const newCartItems = { ...state }
+  delete newCartItems[id]
+  return newCartItems
+}
 
-    default: {
-      throw new Error(`Unhandled action type: ${type}`)
-    }
+const setItemQuantity = (state: CartState, id: TItemId, quantity: number) => {
+  const existingCartItem = state[id]
+
+  if (existingCartItem == undefined) {
+    return state
+  }
+
+  return {
+    ...state,
+    [id]: {
+      ...existingCartItem,
+      quantity: clampQuantity(quantity),
+    },
+  }
+}
+
+function cartReducers(state: CartState, action: CartAction): CartState {
+  switch (action.type) {
+    case 'add':
+      return addItem(state, action.item, action.quantity ?? 1)
+    case 'remove':
+      return removeItem(state, action.id)
+    case 'set':
+      return setItemQuantity(state, action.id, action.quantity)
   }
 }
 
@@ -117,12 +127,20 @@ export const useCartMutations = () => {
   const removeFromCart = (item: TItem) =>
     dispatch({
       type: 'remove',
-      item: item,
+      id: item.id,
+    })
+
+  const setQuantity = (id: TItemId, quantity: number) =>
+    dispatch({
+      type: 'set',
+      id,
+      quantity,
     })
 
   return {
     addToCart,
     removeFromCart,
+    setQuantity,
   }
 }
 

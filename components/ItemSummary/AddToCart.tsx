@@ -1,14 +1,15 @@
 'use client'
 
 import { useState, type MouseEvent } from 'react'
-import { useCartMutations } from '@store/Cart'
+import {
+  useCartMutations,
+  MIN_CART_QUANTITY,
+  MAX_CART_QUANTITY,
+} from '@store/Cart'
 import skewButtonStyles from '@components/SkewButton/styles.module.css'
 import AddButtonLabel from '@components/AddToCartButton/AddButtonLabel'
 import { useAddToCartFeedback } from '@components/AddToCartButton/useAddToCartFeedback'
 import styles from './styles.module.css'
-
-const MIN_QUANTITY = 1
-const MAX_QUANTITY = 25
 
 type AddToCartProps = {
   product: TItem
@@ -78,8 +79,8 @@ const AddToCart = ({ product }: AddToCartProps) => {
     }
   }
 
-  const isAtMin = quantity <= MIN_QUANTITY
-  const isAtMax = quantity >= MAX_QUANTITY
+  const isAtMin = quantity <= MIN_CART_QUANTITY
+  const isAtMax = quantity >= MAX_CART_QUANTITY
 
   const decreaseQuantity = () => {
     if (isAtMin) return

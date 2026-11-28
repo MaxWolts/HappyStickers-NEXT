@@ -84,6 +84,17 @@
   inset: 0;
 }
 
+.arrow {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: var(--space-2);
+  vertical-align: -0.2rem;
+  color: var(--color-accent);
+  transform: skewX(-12deg);
+  transition: transform 0.2s ease-out;
+}
+
 .detailLink:focus-visible {
   outline: none;
 }
@@ -112,8 +123,42 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .arrow,
+  .card:focus-within .arrow {
+    transform: translateX(0.3rem) skewX(-12deg);
+  }
+}
+
+@media (hover: none) {
+  .card {
+    transition:
+      box-shadow 0.12s ease-out,
+      transform 0.12s ease-out;
+  }
+
+  .card:active:not(:has(button:active)) {
+    box-shadow: 0.3rem 0.3rem 0 #000;
+    transform: scale(0.97);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
+  }
+
+  .arrow {
+    transition: none;
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .card {
+    transition: box-shadow 0.12s ease-out;
+  }
+
+  .card:active:not(:has(button:active)) {
+    transform: none;
   }
 }
