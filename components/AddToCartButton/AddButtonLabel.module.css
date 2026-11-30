@@ -14,6 +14,11 @@
   visibility: hidden;
 }
 
+.text {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
 .icon {
   width: 1.1em;
   height: 1.1em;

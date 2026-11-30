@@ -21,16 +21,15 @@ const CheckIcon = () => (
 )
 
 const AddButtonLabel = ({ isAdded }: AddButtonLabelProps) => (
-  <span
-    className={`${skewButtonStyles.label} ${styles.stack}`}
-    aria-hidden="true"
-  >
-    <span className={styles.state} data-visible={!isAdded}>
-      Añadir
-    </span>
-    <span className={styles.state} data-visible={isAdded}>
-      <CheckIcon />
-      Añadido
+  <span className={skewButtonStyles.label} aria-hidden="true">
+    <span className={styles.stack}>
+      <span className={styles.state} data-visible={!isAdded}>
+        <span className={styles.text}>Añadir</span>
+      </span>
+      <span className={styles.state} data-visible={isAdded}>
+        <CheckIcon />
+        <span className={styles.text}>Añadido</span>
+      </span>
     </span>
   </span>
 )

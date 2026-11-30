@@ -51,6 +51,7 @@
 
 .label {
   display: inline-block;
+  text-box: trim-both cap alphabetic;
   transform: skewX(12deg);
 }
 
