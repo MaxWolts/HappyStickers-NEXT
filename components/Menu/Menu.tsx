@@ -31,6 +31,7 @@ const MENU_LINKS: MenuLink[] = [
   { href: CATALOG_HREF, label: 'Catálogo' },
   { href: '/carrito', label: 'Carrito' },
   { href: '/about', label: 'Nosotros' },
+  { href: '/404', label: '404' },
 ]
 
 const CART_HREF = '/carrito'
