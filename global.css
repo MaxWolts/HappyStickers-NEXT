@@ -22,7 +22,7 @@ html {
   }
 }
 html:has([data-cart-bar]) {
-  scroll-padding-bottom: calc(16rem + var(--space-2));
+  scroll-padding-bottom: calc(20rem + var(--space-2));
 }
 @media (min-width: 720px) {
   html:has([data-cart-bar]) {
@@ -70,5 +70,14 @@ select {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+@media print {
+  body:has([data-receipt-root]) > :not([data-receipt-root]) {
+    display: none;
+  }
+  .body-scroll-lock {
+    height: auto;
+    overflow: visible;
   }
 }

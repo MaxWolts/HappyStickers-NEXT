@@ -29,3 +29,14 @@ export const SkewCatalogLink = ({
     <span className={styles.label}>{children}</span>
   </CatalogLink>
 )
+
+export const SkewButton = ({
+  className,
+  children,
+  type = 'button',
+  ...buttonProps
+}: ComponentProps<'button'>) => (
+  <button {...buttonProps} type={type} className={toSkewClassName(className)}>
+    <span className={styles.label}>{children}</span>
+  </button>
+)

@@ -10,6 +10,7 @@ export type CartAction =
   | { type: 'add'; item: TItem; quantity?: number }
   | { type: 'remove'; id: TItemId }
   | { type: 'set'; id: TItemId; quantity: number }
+  | { type: 'clear' }
 
 export const MIN_CART_QUANTITY = 1
 export const MAX_CART_QUANTITY = 99
@@ -93,6 +94,8 @@ function cartReducers(state: CartState, action: CartAction): CartState {
       return removeItem(state, action.id)
     case 'set':
       return setItemQuantity(state, action.id, action.quantity)
+    case 'clear':
+      return defaultState
   }
 }
 
@@ -137,10 +140,13 @@ export const useCartMutations = () => {
       quantity,
     })
 
+  const clearCart = () => dispatch({ type: 'clear' })
+
   return {
     addToCart,
     removeFromCart,
     setQuantity,
+    clearCart,
   }
 }
 

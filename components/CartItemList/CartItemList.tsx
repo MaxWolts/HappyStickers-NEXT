@@ -1,11 +1,13 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Backdrop from '@components/Backdrop/Backdrop'
+import CheckoutReceipt from '@components/CheckoutReceipt/CheckoutReceipt'
 import CutoutLetters from '@components/CutoutLetters/CutoutLetters'
+import { createOrder, type Order } from '@lib/createOrder'
 import { gsap, useGSAP, motionAllowedQuery, isMotionAllowed } from '@lib/gsap'
 import { Flip } from '@lib/gsapFlip'
-import { pluralizeStickers } from '@lib/pluralize'
+import { pluralizeDesigns, pluralizeStickers } from '@lib/pluralize'
 import { useCart, useCartMutations, type CartItemType } from '@store/Cart'
 import CartSticker from './CartSticker'
 import CartSummaryBar from './CartSummaryBar'
@@ -20,7 +22,8 @@ import styles from './styles.module.css'
 
 const CartItemList = () => {
   const { items, count, subTotal } = useCart()
-  const { removeFromCart } = useCartMutations()
+  const { removeFromCart, clearCart } = useCartMutations()
+  const [order, setOrder] = useState<Order | null>(null)
   const containerRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
@@ -28,7 +31,6 @@ const CartItemList = () => {
   const removingIdsRef = useRef(new Set<TItemId>())
 
   const isEmpty = items.length === 0
-  const designsLabel = items.length === 1 ? 'diseño' : 'diseños'
 
   useGSAP(
     () => {
@@ -85,6 +87,13 @@ const CartItemList = () => {
     contextSafe(peelAndRemove)(cartItem, sticker)
   }
 
+  const checkout = () => {
+    setOrder(createOrder(items))
+    clearCart()
+  }
+
+  const closeReceipt = () => setOrder(null)
+
   return (
     <section ref={containerRef} className={styles.cart}>
       <Backdrop variant="cart" layers={['panel', 'halftone']} />
@@ -96,7 +105,7 @@ const CartItemList = () => {
           </h1>
           {isEmpty ? null : (
             <p className={styles.meta}>
-              {items.length} {designsLabel} · {pluralizeStickers(count)}
+              {pluralizeDesigns(items.length)} · {pluralizeStickers(count)}
             </p>
           )}
         </header>
@@ -125,7 +134,21 @@ const CartItemList = () => {
         )}
       </div>
 
-      {isEmpty ? null : <CartSummaryBar subTotal={subTotal} count={count} />}
+      {isEmpty ? null : (
+        <CartSummaryBar
+          subTotal={subTotal}
+          count={count}
+          onCheckout={checkout}
+        />
+      )}
+
+      {order ? (
+        <CheckoutReceipt
+          order={order}
+          onClose={closeReceipt}
+          returnFocusRef={headingRef}
+        />
+      ) : null}
     </section>
   )
 }

@@ -14,12 +14,11 @@ import { gsap, useGSAP, motionAllowedQuery } from '@lib/gsap'
 import { dropCutoutLetters } from '@components/motion/dropCutoutLetters'
 import { HIDDEN_SWEEP, VISIBLE_SWEEP } from '@components/motion/sweep'
 import { describeCart } from '@lib/describeCart'
+import { trapFocus } from '@lib/trapFocus'
 import { useCart } from '@store/Cart'
 import styles from './styles.module.css'
 
 export const MENU_ID = 'menu-principal'
-
-const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])'
 
 type MenuLink = {
   href: string
@@ -39,30 +38,6 @@ const CART_HREF = '/carrito'
 const subscribeToNothing = () => () => {}
 const isClientSnapshot = () => true
 const isServerSnapshot = () => false
-
-const trapFocus = (
-  event: React.KeyboardEvent<HTMLDivElement>,
-  dialog: HTMLDivElement,
-) => {
-  const focusableElements =
-    dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-  const firstElement = focusableElements[0]
-  const lastElement = focusableElements[focusableElements.length - 1]
-  const activeElement = document.activeElement
-
-  if (event.shiftKey) {
-    if (activeElement === firstElement || activeElement === dialog) {
-      event.preventDefault()
-      lastElement.focus()
-    }
-    return
-  }
-
-  if (activeElement === lastElement) {
-    event.preventDefault()
-    firstElement.focus()
-  }
-}
 
 type MenuProps = {
   open: boolean
