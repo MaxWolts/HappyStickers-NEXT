@@ -34,10 +34,10 @@ const AboutPage = () => {
               <CutoutLetters text={TITLE} />
             </h1>
             <p className={styles.description} data-entrance-fade>
-              Somos una tienda con una trayectoria de más de 5 años dedicándonos
-              a hacer los stickers de mayor calidad del mercado. Todos nuestros
-              productos utilizan los mejores materiales además de pasar por un
-              estricto proceso de calidad.
+              Llevamos más de 5 años convirtiendo personajes, memes y frases en
+              stickers. Cada uno se imprime a 10×10 en material resistente al
+              agua, con tinta que no pierde color, y pasa un control de calidad
+              antes de salir hacia ti.
             </p>
             <div data-entrance-fade>
               <SkewCatalogLink>Ver catálogo</SkewCatalogLink>
